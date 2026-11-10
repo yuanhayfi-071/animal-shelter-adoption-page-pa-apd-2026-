@@ -1,5 +1,6 @@
+from auth import username
 from data import animal_data
-from utils import clear_terminal, input_validation, allAnimal_row, aniDetail_row, show_table, ANI_HEADER
+from utils import clear_terminal, allAnimal_row, aniDetail_row, show_table, ANI_HEADER
 import inquirer
 
 def menu():
@@ -7,7 +8,7 @@ def menu():
     while True:
         clear_terminal()
         print("""
-Menu Navigasi
+NAVIGATION MENU
 1. Browse, Search, & Filter
 2. Adopt Animal
 3. Return
@@ -18,19 +19,20 @@ Menu Navigasi
         elif action == "2":
             adoption()
         elif action == "3":
+            clear_terminal()
             break
         else:
             print("Action not found!")
 
 def search_filter():
     while True:
-        clear_terminal()
+        clear_terminal(0, None)
         print("""
-BROWSE, SEARCH, & FILTER
-<blank> to show all animal,
+BROWSE, SEARCH, & FILTER PAGE
+<blank> show all animal,
 <name> look for animal by name,
 /f filter by species,
-/r to return.""")
+/r return to menu.""")
         action = input(f"\n> ").lower()
         if not action:
             show_table(allAnimal_row(animal_data), ANI_HEADER)
@@ -69,18 +71,20 @@ BROWSE, SEARCH, & FILTER
 
 def adoption():
     option = input("""
-1. Check detail -> d + ID
-2. Return -> r
+ADOPTION PAGE
+<animal ID> put the cute little things in your adoption list <3,
+/r return to menu.
 """).lower()
     
     if option == "r":
         return
-    bagian = option.split()
-    if len(bagian) > 0:
-        if bagian[0] == "d" and bagian[1] in animal_data:
-            aniDetail_row(bagian[1])
-            return
+    else:
+        adoption_req = {}
+        if option in list(animal_data.keys()):
+            adoption_req[username] = [animal_data[option]]
+            print(f"Your adoption for {animal_data[option]['name']} has been submitted!")
+            return   
     print("Command not found.")
 
 def run_app():
-    menu()
+   adoption()
