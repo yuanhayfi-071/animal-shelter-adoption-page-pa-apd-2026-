@@ -12,16 +12,18 @@ def clear_terminal(count=1, msg="Clearing terminal..."):
     os.system('cls' if os.name == 'nt' else 'clear')
 
 def input_validation(req_type="str", msg="Masukkan input.\n> "):
-    value = input(msg).strip().lower()
-    try:
-        if not value:
-            raise ValueError("Value cannot be empty!")
-        elif req_type == "int" and not value.isdigit():
-            raise ValueError("Value has to be a number!")
-    except ValueError as e:
-        print(e)
-    else:
-        return value
+    while True:
+        value = input(msg).strip()
+        try:
+            if not value:
+                raise ValueError("Value cannot be empty!")
+            elif req_type == "int":
+                if not value.isdigit():
+                    raise ValueError("Value has to be a number!")
+                return int(value)
+            return value
+        except ValueError as e:
+            print(e)
 
 def inquire():
     pass
