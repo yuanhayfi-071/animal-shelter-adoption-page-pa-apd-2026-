@@ -7,7 +7,8 @@ ANI_HEADER = ("Animal ID", "Name", "Species", "Sex")
 ANIDETAIL_HEADER = ("Animal ID", "Name", "Species", "Variety", "Age", "Sex", "Notes")
 
 def clear_terminal(count=1, msg="Clearing terminal..."):
-    print(f"\n{msg}")
+    if msg != None:
+        print(f"\n{msg}")
     time.sleep(count)
     os.system('cls' if os.name == 'nt' else 'clear')
 
@@ -25,10 +26,8 @@ def input_validation(req_type="str", msg="Masukkan input.\n> "):
         except ValueError as e:
             print(e)
 
-def inquire():
-    pass
-
 def show_table(rows, headers, slots=10):
+    print("")
     if not rows:
         print("Currently empty!")
         return
@@ -41,6 +40,7 @@ def show_table(rows, headers, slots=10):
         end = start + slots
         rows_inPage = rows[start:end]
 
+        print("")
         print(f"Page {page_num + 1}/{total_pages}")
         print(tabulate(rows_inPage, headers, tablefmt="psql"))
 
