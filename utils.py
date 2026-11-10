@@ -12,7 +12,7 @@ def clear_terminal(count=1, msg="Clearing terminal..."):
     time.sleep(count)
     os.system('cls' if os.name == 'nt' else 'clear')
 
-def input_validation(req_type="str", msg="Masukkan input.\n> "):
+def input_validation(req_type="str", msg="Input a value.\n> "):
     while True:
         value = input(msg).strip()
         try:
