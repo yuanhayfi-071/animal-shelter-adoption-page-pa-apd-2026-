@@ -1,5 +1,5 @@
 from data import animal_data
-from utils import allAnimal_row, aniDetail_row, inquire, show_table, ANI_HEADER
+from utils import input_validation, allAnimal_row, aniDetail_row, inquire, show_table, ANI_HEADER
 
 def show_menu():
     print("""
@@ -9,10 +9,11 @@ Menu Navigasi
 """)
 
 def search_filter():
-    action = input("""
+    print("""
 1. <name> look animal by name
 2. Filter by species -> f
-> """).strip().lower()
+""")
+    action = input_validation(msg="> ").lower()
     if action == "f":
         inquire()
     else:
