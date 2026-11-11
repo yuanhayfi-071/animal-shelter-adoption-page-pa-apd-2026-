@@ -1,10 +1,11 @@
 from tabulate import tabulate
 import os
 import time
-from data import animal_data
+from data import animal_data, users
 
 ANI_HEADER = ("Animal ID", "Name", "Species", "Sex")
 ANIDETAIL_HEADER = ("Animal ID", "Name", "Species", "Variety", "Age", "Sex", "Notes")
+DASHBOARD_HEADER = ("Nama", "Email", "Jumlah diadopsi")
 
 def clear_terminal(count=1, msg="Clearing terminal..."):
     if msg != None:
@@ -26,6 +27,9 @@ def input_validation(req_type="str", msg="Input a value.\n> "):
         except ValueError as e:
             print(e)
 
+def show_dashboard(row, header):
+    print(tabulate(row, header, tablefmt="grid"))
+
 def show_table(rows, headers, slots=10):
     print("")
     if not rows:
@@ -42,7 +46,7 @@ def show_table(rows, headers, slots=10):
 
         print("")
         print(f"Page {page_num + 1}/{total_pages}")
-        print(tabulate(rows_inPage, headers, tablefmt="psql"))
+        print(tabulate(rows_inPage, headers, tablefmt="grid"))
 
         action = input("Type 'n' to next, 'p' previous, or 'c' close.\n> ").strip().lower()
         if action == 'n' and page_num < total_pages - 1:
@@ -54,6 +58,16 @@ def show_table(rows, headers, slots=10):
             return
         else:
             print("Invalid input!")       
+
+def dashboard_row(session):
+    item = users[session]['dashboard']
+    return [
+    [item['nama'], item['email'], item['jumlah_diadopsi']]
+    ]
+
+def profile(session):
+    show_dashboard(dashboard_row(session), DASHBOARD_HEADER)
+    input("Enter anything to close.\n> ")
 
 def allAnimal_row(collection=animal_data):
     return [

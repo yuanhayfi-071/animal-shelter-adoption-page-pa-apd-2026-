@@ -1,17 +1,18 @@
-from auth import username
-from data import animal_data, adoption_req
-from utils import clear_terminal, allAnimal_row, aniDetail_row, show_table, ANI_HEADER
+from auth import login_menu
+from data import users, animal_data, adoption_req
+from utils import clear_terminal, allAnimal_row, aniDetail_row, show_table, ANI_HEADER, profile
 import inquirer
 
-def menu():
+def menu(session):
     clear_terminal(0, None)
     while True:
         clear_terminal()
         print("""
 NAVIGATION MENU
-1. Browse, Search, & Filter
-2. Adopt Animal
-3. Return
+1. My Profile
+2. Browse, Search, & Filter
+3. Adopt Animal
+4. Return
 """)
         question = [
             inquirer.List(
@@ -23,11 +24,13 @@ NAVIGATION MENU
         ]
         answer = inquirer.prompt(question)
         action = answer['navigate_to']
-        if action == '1':
-            search_filter()
+        if action == "1":
+            profile(session)
         elif action == '2':
-            adoption()
+            search_filter()
         elif action == '3':
+            adoption()
+        elif action == '4':
             return
         else:
             print("Invalid input!")
@@ -87,12 +90,20 @@ ADOPTION PAGE
     if option == "/r":
         return
     else:
-        if option in list(animal_data.keys()):
-            adoption_req[username] = [animal_data[option]]
-            print(f"Your adoption for {animal_data[option]['name']} has been submitted!")
-            input("Enter anything to return.\n> ")
-            return   
-    print("Command not found.")
+        pass
+        # if option in list(animal_data.keys()):
+        #     adoption_req[username] = [animal_data[option]]
+        #     print(f"Your adoption for {animal_data[option]['name']} has been submitted!")
+        #     input("Enter anything to return.\n> ")
+        #     return   
+    # print("Command not found.")
 
 def run_app():
-   menu()
+    while True:
+        session = login_menu()
+        if not session:
+            continue
+        if users[session]['role'] == "admin":
+            pass
+        else:
+            menu(session)
