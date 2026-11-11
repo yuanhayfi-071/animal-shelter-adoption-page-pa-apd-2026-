@@ -24,3 +24,5 @@ animal_data = {
         "notes":"Yang ini ngejar, ya."
     }
 }
+
+adoption_req = {}

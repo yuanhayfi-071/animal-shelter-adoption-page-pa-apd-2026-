@@ -1,5 +1,5 @@
 from auth import username
-from data import animal_data
+from data import animal_data, adoption_req
 from utils import clear_terminal, allAnimal_row, aniDetail_row, show_table, ANI_HEADER
 import inquirer
 
@@ -13,16 +13,24 @@ NAVIGATION MENU
 2. Adopt Animal
 3. Return
 """)
-        action = input("> ")
-        if action == "1":
+        question = [
+            inquirer.List(
+                name = 'navigate_to',
+                message = 'Which do you want to do?',
+                choices = ['1','2','3'],
+                default = '1'
+            )
+        ]
+        answer = inquirer.prompt(question)
+        action = answer['navigate_to']
+        if action == '1':
             search_filter()
-        elif action == "2":
+        elif action == '2':
             adoption()
-        elif action == "3":
-            clear_terminal()
-            break
+        elif action == '3':
+            return
         else:
-            print("Action not found!")
+            print("Invalid input!")
 
 def search_filter():
     while True:
@@ -76,15 +84,15 @@ ADOPTION PAGE
 /r return to menu.
 """).lower()
     
-    if option == "r":
+    if option == "/r":
         return
     else:
-        adoption_req = {}
         if option in list(animal_data.keys()):
             adoption_req[username] = [animal_data[option]]
             print(f"Your adoption for {animal_data[option]['name']} has been submitted!")
+            input("Enter anything to return.\n> ")
             return   
     print("Command not found.")
 
 def run_app():
-   adoption()
+   menu()
