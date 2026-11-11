@@ -23,6 +23,9 @@ animal_data = {
         "sex":"Male",
         "notes":"Yang ini ngejar, ya."
     }
+}
+
+adoption_req = {}
 new_user = []
 new_data_users = []
 users = {
