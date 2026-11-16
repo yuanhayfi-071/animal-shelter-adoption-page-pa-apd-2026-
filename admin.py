@@ -1,3 +1,7 @@
+from utils import show_table, adoptionRequest_row, ADOPTREQ_HEADER
+
 def tambahkan_hewan():
-    nama = input("nama hewan")
-    
+    pass
+
+def check_adoptRequest():
+    show_table(adoptionRequest_row(), ADOPTREQ_HEADER)

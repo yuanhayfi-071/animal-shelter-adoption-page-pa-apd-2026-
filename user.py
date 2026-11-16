@@ -1,12 +1,11 @@
-from auth import login_menu
-from data import users, animal_data, adoption_req
+from data import animal_data, adoption_req
 from utils import clear_terminal, allAnimal_row, aniDetail_row, show_table, ANI_HEADER, profile
 import inquirer
 
-def menu(session):
-    clear_terminal(0, None)
+def user_menu(session):
+    clear_terminal(1.5, "Membersihkan terminal...")
     while True:
-        clear_terminal()
+        clear_terminal(0, None)
         print("""
 NAVIGATION MENU
 1. My Profile
@@ -18,33 +17,34 @@ NAVIGATION MENU
             inquirer.List(
                 name = 'navigate_to',
                 message = 'Which do you want to do?',
-                choices = ['1','2','3'],
-                default = '1'
+                choices = ['My Profile','Browse, Search, & Filter','Adopt Animal', 'Return'],
+                default = 'My Profile'
             )
         ]
         answer = inquirer.prompt(question)
         action = answer['navigate_to']
-        if action == "1":
+        if action == 'My Profile':
             profile(session)
-        elif action == '2':
+        elif action == 'Browse, Search, & Filter':
             search_filter()
-        elif action == '3':
-            adoption()
-        elif action == '4':
+        elif action == 'Adopt Animal':
+            adoption(session)
+        elif action == 'Return':
+            clear_terminal(1.5, "Mengembalikan ke halaman login...")
             return
-        else:
-            print("Invalid input!")
 
 def search_filter():
     while True:
         clear_terminal(0, None)
         print("""
 BROWSE, SEARCH, & FILTER PAGE
-<blank> show all animal,
-<name> look for animal by name,
-/f filter by species,
-/r return to menu.""")
+1. Show all animal -> <blank>,
+2. Search animal by name -> <name>,
+3. Filter animal by species -> /f,
+4. Return to menu -> /r.
+""")
         action = input(f"\n> ").lower()
+        clear_terminal(0, msg=None)
         if not action:
             show_table(allAnimal_row(animal_data), ANI_HEADER)
             continue
@@ -80,30 +80,20 @@ BROWSE, SEARCH, & FILTER PAGE
         else:
             show_table(allAnimal_row(filtered_list), ANI_HEADER)
 
-def adoption():
+def adoption(session):
     option = input("""
 ADOPTION PAGE
-<animal ID> put the cute little things in your adoption list <3,
-/r return to menu.
+1. Request adoption -> <animal ID>,
+2. Return to menu -> /r
 """).lower()
     
     if option == "/r":
         return
     else:
-        pass
-        # if option in list(animal_data.keys()):
-        #     adoption_req[username] = [animal_data[option]]
-        #     print(f"Your adoption for {animal_data[option]['name']} has been submitted!")
-        #     input("Enter anything to return.\n> ")
-        #     return   
-    # print("Command not found.")
-
-def run_app():
-    while True:
-        session = login_menu()
-        if not session:
-            continue
-        if users[session]['role'] == "admin":
-            pass
-        else:
-            menu(session)
+        if option in animal_data:
+            adoption_req[option] = {'requester': session, 'status': 'Pending'}
+            animal_data[option]['avail_adopt'] = False
+            print(f"Your adoption for {animal_data[option]['name']} has been submitted!")
+            input("Enter anything to return.\n> ")
+            return
+    print("Command not found.")

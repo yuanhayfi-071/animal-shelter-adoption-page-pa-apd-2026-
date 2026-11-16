@@ -1,11 +1,12 @@
 from tabulate import tabulate
 import os
 import time
-from data import animal_data, users
+from data import animal_data, users, adoption_req
 
-ANI_HEADER = ("Animal ID", "Name", "Species", "Sex")
-ANIDETAIL_HEADER = ("Animal ID", "Name", "Species", "Variety", "Age", "Sex", "Notes")
+ANI_HEADER = ("Animal ID", "Name", "Species", "Available?")
+ANIDETAIL_HEADER = ("Animal ID", "Name", "Species", "Variety", "Age", "Sex", "Available?", "Notes")
 DASHBOARD_HEADER = ("Nama", "Email", "Jumlah diadopsi")
+ADOPTREQ_HEADER = ("ID Hewan", "Pengaju", "Status")
 
 def clear_terminal(count=1, msg="Clearing terminal..."):
     if msg != None:
@@ -71,12 +72,18 @@ def profile(session):
 
 def allAnimal_row(collection=animal_data):
     return [
-        [key, item['name'], item['species'], item['sex']]
+        [key, item['name'], item['species'], ('✅' if item['avail_adopt'] == True else '❌')]
         for key, item in collection.items()
     ]
 
 def aniDetail_row(aniID):
     item = animal_data[aniID]
     return [
-        [aniID, item['name'], item['species'], item['variety'], f"{item['age'][0]} {item['age'][1]}", item['sex'], item['notes']]
+        [aniID, item['name'], item['species'], item['variety'], f"{item['age'][0]} {item['age'][1]}", item['sex'], ('✅' if item['avail_adopt'] == True else '❌'), item['notes']]
+    ]
+
+def adoptionRequest_row():
+    return [
+        [key, item['requester'], item['status']]
+        for key, item in adoption_req.items()
     ]

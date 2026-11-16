@@ -4,61 +4,59 @@ from utils import clear_terminal, input_validation
 def login_menu():
     while True:
         print("""
-Selamat datang di animal shelter adoption!
-Sudah punya akun -> 1. Login
-Belum punya akun -> 2. Sign up
-Tutup aplikasi -> 3. Exit
+Selamat datang di animal shelter adoption center!
+1. Sudah punya akun? -> Login
+2. Belum punya akun -> Sign Up
+3. Tutup aplikasi -> Exit
 """)
 
         question = [
             inquirer.List(
                 name= 'pick_regist',
                 message= 'option',
-                choices= ['1','2','3'],
-                default= '1'
+                choices= ['Login','Sign Up','Exit'],
+                default= 'Login'
             ) 
         ]
 
         answer = inquirer.prompt(question)
         action = answer['pick_regist']
 
-        if action == "1":
+        if action == "Login":
             session = login()
             return session
-        elif action == "2":
+        elif action == "Sign Up":
             sign_up()
-        elif action == "3":
+        elif action == "Exit":
             exit()
 
 def login():
     while True:
         username = input('Masukkan username atau "/k"\n> ').strip().lower()
         if username == "/k":
-            clear_terminal(msg= 'mengembalikan ke halaman regis...')
+            clear_terminal(msg= 'Mengembalikan ke halaman regis...')
             return
-        for user in users:
-            if username == user:
-                password = input('masukan password> ')
-                if password == users[user]['password']:
-                    print('berhasil login!')
-                    clear_terminal()
-                    return username
-                else:
-                    print('password salah!')
-                    continue
-        print('username tidak ditemukan!')
-
+        if username not in users:
+            print('Username tidak ditemukan!\n')
+            
+        password = input('\nMasukkan password> ')
+        if password == users[username]['password']:
+            print('Berhasil login!')
+            return username
+        
+        print('Password salah!')
+        
 def sign_up():
     while True:
         new_username = input_validation(msg='Masukkan username baru atau "/k" untuk kembali\n>')
         if new_username == "/k":
-            clear_terminal(msg= 'mengembalikan ke halaman regis...')
+            clear_terminal(msg= 'Mengembalikan ke halaman regis...')
             return
         for user in users:
             if new_username == user:
-                print('username sudah digunakan!')
+                print('Username sudah digunakan!')
                 continue
-        new_password = input('masukan password baru.\n> ')
+        new_password = input('Masukkan password baru.\n> ')
         iduser = len(users) + 1
         users[new_username] = {'id':iduser, 'role':'user', 'password': new_password, 'dashboard':{}}
         break
