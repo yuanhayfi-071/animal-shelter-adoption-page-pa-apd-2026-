@@ -33,19 +33,24 @@ new_user = []
 new_data_users = []
 
 users = {
-    'tiki':{'id': '1', 'role': 'admin', 'password': '111'},
-    'toko':{'id': '2', 'role': 'user', 'password': '222'}
-}
-
-data_users = {
-    '1': {
+    'tiki':{
+        'id': 1, 
+        'role': 'admin', 
+        'password': '111', 
+        'dashboard': {
         'nama': 'ho lee shit',
         'email': 'holeeshit@gmail.com',
-        'jumlah diadopsi': '5'
+        'jumlah diadopsi': 5
+    }
     },
-    '2': {
+    'toko':{
+        'id': 2, 
+        'role': 'user', 
+        'password': '222',
+        'dashboard': {
         'nama': 'sigit rendang',
         'email': 'sigitrendang@gmail.com',
-        'jumlah_diadopsi': '1'
+        'jumlah_diadopsi': 1
+    }
     }
 }
