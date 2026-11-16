@@ -29,8 +29,6 @@ animal_data = {
 }
 
 adoption_req = {}
-new_user = []
-new_data_users = []
 
 users = {
     'tiki':{
