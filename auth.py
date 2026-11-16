@@ -38,17 +38,17 @@ def login():
             return
         if username not in users:
             print('Username tidak ditemukan!\n')
+            continue
             
         password = input('\nMasukkan password> ')
         if password == users[username]['password']:
-            print('Berhasil login!')
+            print(f'Berhasil login!\nSelamat datang, {username}!')
             return username
-        
         print('Password salah!')
         
 def sign_up():
     while True:
-        new_username = input_validation(msg='Masukkan username baru atau "/k" untuk kembali\n>')
+        new_username = input_validation(msg='Masukkan username baru atau "/k" untuk kembali.\n> ')
         if new_username == "/k":
             clear_terminal(msg= 'Mengembalikan ke halaman regis...')
             return
@@ -57,6 +57,9 @@ def sign_up():
                 print('Username sudah digunakan!')
                 continue
         new_password = input('Masukkan password baru.\n> ')
+        
         iduser = len(users) + 1
         users[new_username] = {'id':iduser, 'role':'user', 'password': new_password, 'dashboard':{}}
+        print(f"Akun {new_username} berhasil dibuat!")
+        clear_terminal(1.5, "Mengembalikan ke halaman login...")
         break

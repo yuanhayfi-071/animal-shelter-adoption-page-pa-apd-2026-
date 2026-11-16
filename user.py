@@ -5,46 +5,47 @@ import inquirer
 def user_menu(session):
     clear_terminal(1.5, "Membersihkan terminal...")
     while True:
-        clear_terminal(0, None)
         print("""
-NAVIGATION MENU
-1. My Profile
-2. Browse, Search, & Filter
-3. Adopt Animal
-4. Return
+MENU NAVIGASI PENGGUNA
+1. Profil Saya
+2. Telusur, Cari, & Saring
+3. Ajukan Adopsi
+4. Kembali
 """)
         question = [
             inquirer.List(
                 name = 'navigate_to',
-                message = 'Which do you want to do?',
-                choices = ['My Profile','Browse, Search, & Filter','Adopt Animal', 'Return'],
+                message = 'Apa yang ingin anda lakukan?',
+                choices = ['Profil Saya','Telusur, Cari, & Saring','Ajukan Adopsi', 'Kembali'],
                 default = 'My Profile'
             )
         ]
         answer = inquirer.prompt(question)
         action = answer['navigate_to']
-        if action == 'My Profile':
+        if action == 'Profil Saya':
+            clear_terminal(0, None)
             profile(session)
-        elif action == 'Browse, Search, & Filter':
+        elif action == 'Telusur, Cari, & Saring':
+            clear_terminal(0, None)
             search_filter()
-        elif action == 'Adopt Animal':
+        elif action == 'Ajukan Adopsi':
+            clear_terminal(0, None)
             adoption(session)
-        elif action == 'Return':
+        elif action == 'Kembali':
             clear_terminal(1.5, "Mengembalikan ke halaman login...")
             return
 
 def search_filter():
     while True:
-        clear_terminal(0, None)
         print("""
-BROWSE, SEARCH, & FILTER PAGE
-1. Show all animal -> <blank>,
-2. Search animal by name -> <name>,
-3. Filter animal by species -> /f,
-4. Return to menu -> /r.
+HALAMAN TELUSUR, CARI, & SARING
+1. Tampilkan semua hewan -> <kosong>,
+2. Cari hewan berdasarkan nama -> <nama>,
+3. Saring hewan berdasarkan spesies -> /f,
+4. Kembali ke menu -> /r.
 """)
         action = input(f"\n> ").lower()
-        clear_terminal(0, msg=None)
+        clear_terminal(0, None)
         if not action:
             show_table(allAnimal_row(animal_data), ANI_HEADER)
             continue
@@ -58,7 +59,7 @@ BROWSE, SEARCH, & FILTER PAGE
             question = [
                 inquirer.List(
                     name="filterBy",
-                    message="Choose a species to look for.",
+                    message="Pilih spesies untuk disaring",
                     choices=speciesList,
                     default=speciesList[0]
                 )
@@ -75,25 +76,29 @@ BROWSE, SEARCH, & FILTER PAGE
                     filtered_list[aniID] = detail
         
         if not filtered_list:
-            print("Animal not found!")
+            print("Hewan tidak ditemukan!")
+            input("Masukkan apa saja untuk kembali.\n> ")
+            clear_terminal(0, None)
             continue
         else:
             show_table(allAnimal_row(filtered_list), ANI_HEADER)
 
 def adoption(session):
-    option = input("""
-ADOPTION PAGE
-1. Request adoption -> <animal ID>,
-2. Return to menu -> /r
+    while True:
+        option = input("""
+HALAMAN ADOPSI
+1. Ajukan adopsi -> <ID hewan>,
+2. Kembali ke menu -> /r
 """).lower()
     
-    if option == "/r":
-        return
-    else:
-        if option in animal_data:
-            adoption_req[option] = {'requester': session, 'status': 'Pending'}
-            animal_data[option]['avail_adopt'] = False
-            print(f"Your adoption for {animal_data[option]['name']} has been submitted!")
-            input("Enter anything to return.\n> ")
+        if option == "/r":
             return
-    print("Command not found.")
+        else:
+            if option in animal_data:
+                adoption_req[option] = {'requester': session, 'status': 'Pending'}
+                animal_data[option]['avail_adopt'] = False
+                print(f"Permintaan adopsi {animal_data[option]['name']} diajukan!")
+                input("Masukkan apa saja untuk kembali.\n> ")
+                return
+        print("Perintah tidak ditemukan.")
+        clear_terminal(1, None)
