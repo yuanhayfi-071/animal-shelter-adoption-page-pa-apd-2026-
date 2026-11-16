@@ -5,6 +5,7 @@ animal_data = {
         "variety":"Mujaer",
         "age":[1, "Month"],
         "sex":"Female",
+        "avail_adopt": True,
         "notes":"Matcha Latte suka minum matcha."
     },
     "cat2":{
@@ -13,6 +14,7 @@ animal_data = {
         "variety":"Kucing Oren",
         "age":[3, "Years"],
         "sex":"Male",
+        "avail_adopt": True,
         "notes":"Grasak-grusuk."
     },
     "redpanda1":{
@@ -21,6 +23,7 @@ animal_data = {
         "variety":"Yokai",
         "age":[300, "Years"],
         "sex":"Male",
+        "avail_adopt": True,
         "notes":"Yang ini ngejar, ya."
     }
 }
@@ -28,6 +31,7 @@ animal_data = {
 adoption_req = {}
 new_user = []
 new_data_users = []
+
 users = {
     {'username': 'tiki', 'id': '1', 'role': 'admin', 'password': '111'},
     {'username': 'toko', 'id': '2', 'role': 'user', 'password': '222'}

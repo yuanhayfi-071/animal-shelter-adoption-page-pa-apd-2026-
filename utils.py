@@ -3,8 +3,8 @@ import os
 import time
 from data import animal_data
 
-ANI_HEADER = ("Animal ID", "Name", "Species", "Sex")
-ANIDETAIL_HEADER = ("Animal ID", "Name", "Species", "Variety", "Age", "Sex", "Notes")
+ANI_HEADER = ("Animal ID", "Name", "Species", "Available?")
+ANIDETAIL_HEADER = ("Animal ID", "Name", "Species", "Variety", "Age", "Sex", "Available?", "Notes")
 
 def clear_terminal(count=1, msg="Clearing terminal..."):
     if msg != None:
@@ -57,12 +57,12 @@ def show_table(rows, headers, slots=10):
 
 def allAnimal_row(collection=animal_data):
     return [
-        [key, item['name'], item['species'], item['sex']]
+        [key, item['name'], item['species'], ('✅' if item['avail_adopt'] == True else '❌')]
         for key, item in collection.items()
     ]
 
 def aniDetail_row(aniID):
     item = animal_data[aniID]
     return [
-        [aniID, item['name'], item['species'], item['variety'], f"{item['age'][0]} {item['age'][1]}", item['sex'], item['notes']]
+        [aniID, item['name'], item['species'], item['variety'], f"{item['age'][0]} {item['age'][1]}", item['sex'], ('✅' if item['avail_adopt'] == True else '❌'), item['notes']]
     ]
