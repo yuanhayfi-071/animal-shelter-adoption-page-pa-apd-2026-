@@ -33,8 +33,8 @@ new_user = []
 new_data_users = []
 
 users = {
-    {'username': 'tiki', 'id': '1', 'role': 'admin', 'password': '111'},
-    {'username': 'toko', 'id': '2', 'role': 'user', 'password': '222'}
+    'tiki':{'id': '1', 'role': 'admin', 'password': '111'},
+    'toko':{'id': '2', 'role': 'user', 'password': '222'}
 }
 
 data_users = {

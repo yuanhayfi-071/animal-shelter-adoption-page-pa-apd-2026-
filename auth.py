@@ -40,5 +40,3 @@ def sign_up():
             return login_menu()
     new_password = input('masukan password baru> ')
     users.append({'role': 'user', 'username': new_username, 'password': new_password, })
-
-login_menu()
