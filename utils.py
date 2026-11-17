@@ -55,7 +55,6 @@ def show_table(rows, headers, slots=10):
         elif action == 'p' and page_num > 0:
             page_num -= 1
         elif action == 'c':
-            clear_terminal()
             return
         else:
             print("Invalid input!")       
@@ -68,7 +67,8 @@ def dashboard_row(session):
 
 def profile(session):
     show_dashboard(dashboard_row(session), DASHBOARD_HEADER)
-    input("Enter anything to close.\n> ")
+    input("Masukkan apa saja untuk kembali.\n> ")
+    clear_terminal(0, None)
 
 def allAnimal_row(collection=animal_data):
     return [
