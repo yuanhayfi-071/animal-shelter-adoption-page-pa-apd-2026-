@@ -6,6 +6,8 @@ from data import animal_data, users
 ANI_HEADER = ("Animal ID", "Name", "Species", "Sex")
 ANIDETAIL_HEADER = ("Animal ID", "Name", "Species", "Variety", "Age", "Sex", "Notes")
 DASHBOARD_HEADER = ("Nama", "Email", "Jumlah diadopsi")
+DATAUSER_HEADER = ("Username", "ID", "Role")
+DETAILUSER_HEADER = ("Username", "Nama", "Email", "Jumlah diadopsi")
 
 def clear_terminal(count=1, msg="Clearing terminal..."):
     if msg != None:
@@ -79,4 +81,16 @@ def aniDetail_row(aniID):
     item = animal_data[aniID]
     return [
         [aniID, item['name'], item['species'], item['variety'], f"{item['age'][0]} {item['age'][1]}", item['sex'], item['notes']]
+    ]
+
+def userdata_row():
+    return [
+        [key, item['id'], item['role']]
+        for key, item in users.items()
+    ]
+
+def detail_user_row(username):
+    item = users[username]
+    return [
+        [username, item['dashboard']['nama'], item['dashboard']['email'], item['dashboard']['jumlah_diadopsi']]
     ]

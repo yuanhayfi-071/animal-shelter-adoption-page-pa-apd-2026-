@@ -1,6 +1,7 @@
 from auth import login_menu
-from data import users, animal_data, adoption_req
+from data import users, animal_data, adoption_req, users
 from utils import clear_terminal, allAnimal_row, aniDetail_row, show_table, ANI_HEADER, profile
+from admin import delete_user, data_user, detail_user
 import inquirer
 
 def menu(session):
@@ -99,6 +100,8 @@ ADOPTION PAGE
     # print("Command not found.")
 
 def run_app():
+    data_user()
+    detail_user()
     while True:
         session = login_menu()
         if not session:
