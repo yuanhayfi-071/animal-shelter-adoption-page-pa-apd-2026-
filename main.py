@@ -1,7 +1,7 @@
 from data import users
 from auth import login_menu
 from user import user_menu
-from admin import check_adoptRequest, manage_adoptRequest, tambah_hewan
+from admin import check_adoptRequest, manage_adoptRequest, menu_admin
 
 def run_app():
     while True:
@@ -9,7 +9,7 @@ def run_app():
         if not session:
             continue
         if users[session]['role'] == "admin":
-            tambah_hewan()
+            menu_admin()
         else:
             user_menu(session)
 

@@ -26,7 +26,7 @@ def delete_user():
         print(f"user {choosen_user} berhasil dihapus")
 
 def tambah_hewan():
-    idbaru = input_validation(req_type="str", msg = "Tolong masukkan id hewan yang baru. \n>")
+    idbaru = input_validation(req_type="str", msg = "Tolong masukkan id hewan yang baru. \n> ")
     namahewanbaru = input_validation(req_type="str", msg = "Tolong masukkan nama hewan yang baru.\n> ")
     namaspeciesbaru = input_validation(req_type="str", msg = "Tolong masukkan nama species yang baru.\n> ") 
     namavarietasbaru = input_validation(req_type="str", msg = "Tolong masukkan nama varietas yang baru.\n> ")
@@ -50,12 +50,41 @@ def tambah_hewan():
         "avail_adopt": True,
         "notes": catatanbaru,
     }
-    
+
+def hapus_hewan():
+    hewanyangmaudihapus = input_validation(req_type="str", msg = "Masukkan id hewan yang ingin dihapus. \n> ")
+    if hewanyangmaudihapus in animal_data:
+        del animal_data[hewanyangmaudihapus]
+        print(f"{hewanyangmaudihapus} berhasil dihapus!")
+    else: 
+        print("id tersebut tidak ditemukan!")
+
+def edit_hewan():
+    hewanyangingindiedit = input_validation(req_type="str", msg = "Masukkan id hewan yang ingin diedit")
+    if hewanyangingindiedit not in animal_data:
+        print("id tersebut tidak ditemukan!")
+        return
+        
+    daftaratribut = ["name", "species", "variety", "age", "sex", "avail_adopt", "notes"]
+    questions = [
+        inquirer.List(
+            name = 'pilih atribut',
+            message = 'pilih atribut yang ingin diedit',
+            choices = daftaratribut,
+            default = daftaratribut[0]
+        )
+    ]
+
+    jawaban = inquirer.prompt(questions)
+    atributyangterpilih = jawaban['pilih atribut']
+    if hewanyangingindiedit in animal_data:
+        animal_data[hewanyangingindiedit][atributyangterpilih] = input_validation(req_type="str", msg = "Masukkan nilai atribut baru")
+        print(f"atribut {atributyangterpilih} berhasil diedit!")
+
 def check_adoptRequest():
     show_table(adoptionRequest_row(), ADOPTREQ_HEADER)
 
 def manage_adoptRequest():
-    check_adoptRequest()
     if adoption_req:
         adoptRequest_list = list(set([animal for animal in adoption_req]))
         questions = [
@@ -77,12 +106,74 @@ def manage_adoptRequest():
         accepted = answers['accept?']
         if chosen_request == 'Kembali':
             return
-        if accepted == True:
+        if accepted == "Ya":
             teradopsi = animal_data.pop(chosen_request)
             print(f"Pengajuan adopsi {teradopsi['name']} disetujui!")
         else:
             print(f"Pengajuan adopsi {animal_data[chosen_request]['name']} ditolak!")
             animal_data[chosen_request]['avail_adopt'] = True
         del(adoption_req[chosen_request])
+        
+def menu_user():
+    aksi = {
+        "Lihat data user": data_user,
+        "Lihat detail user": detail_user,
+        "Hapus user": delete_user,
+    }
+    jalankan_submenu("MENU KELOLA USER", aksi)
 
-tambah_hewan()
+def menu_hewan():
+    aksi = {
+        "Tambah hewan": tambah_hewan,
+        "Edit hewan": edit_hewan,
+        "Hapus hewan": hapus_hewan,
+    }
+    jalankan_submenu("MENU KELOLA HEWAN", aksi)
+
+def menu_adopsi():
+    aksi = {
+        "Lihat pengajuan adopsi": check_adoptRequest,
+        "Kelola pengajuan adopsi": manage_adoptRequest,
+    }
+    jalankan_submenu("MENU PENGAJUAN ADOPSI", aksi)
+
+def jalankan_submenu(judul, aksi):
+    while True:
+        print(f"\n=== {judul} ===")
+        pertanyaan = [
+            inquirer.List(
+                name="pilihan",
+                message="Pilih menu",
+                choices=list(aksi.keys()) + ["Kembali"],
+            )
+        ]
+        jawaban = inquirer.prompt(pertanyaan)
+
+        if jawaban is None or jawaban["pilihan"] == "Kembali":
+            return
+
+        aksi[jawaban["pilihan"]]()
+
+def menu_admin():
+    menu = {
+        "Kelola User": menu_user,
+        "Kelola Hewan": menu_hewan,
+        "Pengajuan Adopsi": menu_adopsi,
+    }
+
+    while True:
+        print("\n=== MENU UTAMA ADMIN ===")
+        pertanyaan = [
+            inquirer.List(
+                name="pilihan",
+                message="Pilih menu",
+                choices=list(menu.keys()) + ["Keluar"],
+            )
+        ]
+        jawaban = inquirer.prompt(pertanyaan)
+
+        if jawaban is None or jawaban["pilihan"] == "Keluar":
+            print("Terima kasih, sampai jumpa!")
+            break
+
+        menu[jawaban["pilihan"]]()
