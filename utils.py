@@ -7,6 +7,8 @@ ANI_HEADER = ("Animal ID", "Name", "Species", "Available?")
 ANIDETAIL_HEADER = ("Animal ID", "Name", "Species", "Variety", "Age", "Sex", "Available?", "Notes")
 DASHBOARD_HEADER = ("Nama", "Email", "Jumlah diadopsi")
 ADOPTREQ_HEADER = ("ID Hewan", "Pengaju", "Status")
+DATAUSER_HEADER = ("Username", "ID", "Role")
+DETAILUSER_HEADER = ("Username", "Nama", "Email", "Jumlah diadopsi")
 
 def clear_terminal(count=1, msg="Clearing terminal..."):
     if msg != None:
@@ -86,4 +88,16 @@ def adoptionRequest_row():
     return [
         [key, item['requester'], item['status']]
         for key, item in adoption_req.items()
+    ]
+
+def userdata_row():
+    return [
+        [key, item['id'], item['role']]
+        for key, item in users.items()
+    ]
+
+def detail_user_row(username):
+    item = users[username]
+    return [
+        [username, item['dashboard']['nama'], item['dashboard']['email'], item['dashboard']['jumlah_diadopsi']]
     ]
