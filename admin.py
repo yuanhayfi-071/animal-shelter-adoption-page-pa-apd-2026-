@@ -177,3 +177,4 @@ def menu_admin():
             break
 
         menu[jawaban["pilihan"]]()
+        del(adoption_req[chosen_request])
