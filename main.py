@@ -1,7 +1,7 @@
 from data import users
 from auth import login_menu
 from user import user_menu
-from admin import check_adoptRequest, manage_adoptRequest, tambah_hewan
+from admin import tambah_hewan
 
 def run_app():
     while True:

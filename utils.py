@@ -2,6 +2,7 @@ from tabulate import tabulate
 import os
 import time
 from data import animal_data, users, adoption_req
+import inquirer
 
 ANI_HEADER = ("Animal ID", "Name", "Species", "Available?")
 ANIDETAIL_HEADER = ("Animal ID", "Name", "Species", "Variety", "Age", "Sex", "Available?", "Notes")
@@ -30,10 +31,25 @@ def input_validation(req_type="str", msg="Input a value.\n> "):
         except ValueError as e:
             print(e)
 
+def show_aniDetail(shownList):
+    questions = [
+        inquirer.List(
+            name = 'pilih_hewan',
+            message = "Pilih hewan untuk dicek detailnya!",
+            choices = shownList + ["Kembali"],
+            default = shownList[0]
+        )
+    ]
+    answers = inquirer.prompt(questions)
+    aniID = answers['pilih_hewan']
+    if aniID == "Kembali":
+        return
+    show_table(aniDetail_row(aniID), ANIDETAIL_HEADER)
+
 def show_dashboard(row, header):
     print(tabulate(row, header, tablefmt="grid"))
 
-def show_table(rows, headers, slots=10):
+def show_table(rows, headers, slots=10, showDetail=False):
     print("")
     if not rows:
         print("Currently empty!")
@@ -50,6 +66,12 @@ def show_table(rows, headers, slots=10):
         print("")
         print(f"Page {page_num + 1}/{total_pages}")
         print(tabulate(rows_inPage, headers, tablefmt="grid"))
+
+        if showDetail == True:
+            shownList = []
+            for row in rows:
+                shownList.append(row[0])
+            show_aniDetail(shownList)
 
         action = input("Type 'n' to next, 'p' previous, or 'c' close.\n> ").strip().lower()
         if action == 'n' and page_num < total_pages - 1:

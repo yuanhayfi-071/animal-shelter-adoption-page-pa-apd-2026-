@@ -1,5 +1,5 @@
 from data import animal_data, adoption_req
-from utils import clear_terminal, allAnimal_row, aniDetail_row, show_table, ANI_HEADER, profile
+from utils import clear_terminal, allAnimal_row, show_table, ANI_HEADER, profile, show_aniDetail
 import inquirer
 
 def user_menu(session):
@@ -47,7 +47,7 @@ HALAMAN TELUSUR, CARI, & SARING
         action = input(f"\n> ").lower()
         clear_terminal(0, None)
         if not action:
-            show_table(allAnimal_row(animal_data), ANI_HEADER)
+            show_table(allAnimal_row(animal_data), ANI_HEADER, showDetail=True)
             continue
 
         if action == "/r":
@@ -81,7 +81,7 @@ HALAMAN TELUSUR, CARI, & SARING
             clear_terminal(0, None)
             continue
         else:
-            show_table(allAnimal_row(filtered_list), ANI_HEADER)
+            show_table(allAnimal_row(filtered_list), ANI_HEADER, showDetail=True)   
 
 def adoption(session):
     while True:

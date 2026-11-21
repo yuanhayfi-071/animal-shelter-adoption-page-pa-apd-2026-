@@ -84,5 +84,3 @@ def manage_adoptRequest():
             print(f"Pengajuan adopsi {animal_data[chosen_request]['name']} ditolak!")
             animal_data[chosen_request]['avail_adopt'] = True
         del(adoption_req[chosen_request])
-
-tambah_hewan()
