@@ -1,6 +1,7 @@
 from data import animal_data, adoption_req
 from utils import clear_terminal, allAnimal_row, show_table, ANI_HEADER, profile, show_aniDetail
 import inquirer
+import sys
 
 def user_menu(session):
     clear_terminal(1.5, "Membersihkan terminal...")
@@ -20,20 +21,27 @@ MENU NAVIGASI PENGGUNA
                 default = 'My Profile'
             )
         ]
-        answer = inquirer.prompt(question)
-        action = answer['navigate_to']
-        if action == 'Profil Saya':
-            clear_terminal(0, None)
-            profile(session)
-        elif action == 'Telusur, Cari, & Saring':
-            clear_terminal(0, None)
-            search_filter()
-        elif action == 'Ajukan Adopsi':
-            clear_terminal(0, None)
-            adoption(session)
-        elif action == 'Kembali':
-            clear_terminal(1.5, "Mengembalikan ke halaman login...")
-            return
+        try:
+            answer = inquirer.prompt(question)
+            action = answer['navigate_to']
+            if answer is None:
+                print("\nDibatalkan oleh pengguna.")
+                sys.exit(0)
+            elif action == 'Profil Saya':
+                clear_terminal(0, None)
+                profile(session)
+            elif action == 'Telusur, Cari, & Saring':
+                clear_terminal(0, None)
+                search_filter()
+            elif action == 'Ajukan Adopsi':
+                clear_terminal(0, None)
+                adoption(session)
+            elif action == 'Kembali':
+                clear_terminal(1.5, "Mengembalikan ke halaman login...")
+                return
+        except KeyboardInterrupt:
+            print("\nProgram dihentikan. Sampai jumpa!")
+            sys.exit(0)
 
 def search_filter():
     while True:

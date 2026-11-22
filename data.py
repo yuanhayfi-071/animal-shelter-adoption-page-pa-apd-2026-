@@ -3,8 +3,8 @@ animal_data = {
         "name":"Matcha Latte",
         "species":"Kucing",
         "variety":"Mujaer",
-        "age":[1, "Month"],
-        "sex":"Female",
+        "age":[1, "Bulan"],
+        "sex":"Betina",
         "avail_adopt": True,
         "notes":"Matcha Latte suka minum matcha."
     },
@@ -12,8 +12,8 @@ animal_data = {
         "name":"Nyan Kitty",
         "species":"Kucing",
         "variety":"Kucing Oren",
-        "age":[3, "Years"],
-        "sex":"Male",
+        "age":[3, "Tahun"],
+        "sex":"Jantan",
         "avail_adopt": True,
         "notes":"Grasak-grusuk."
     },
@@ -21,8 +21,8 @@ animal_data = {
         "name":"Uratanuki",
         "species":"Red Panda",
         "variety":"Yokai",
-        "age":[300, "Years"],
-        "sex":"Male",
+        "age":[300, "Tahun"],
+        "sex":"Jantan",
         "avail_adopt": True,
         "notes":"Yang ini ngejar, ya."
     }
@@ -34,21 +34,11 @@ users = {
     'tiki':{
         'id': 1, 
         'role': 'admin', 
-        'password': '111', 
-        'dashboard': {
-        'nama': 'ho lee shit',
-        'email': 'holeeshit@gmail.com',
-        'jumlah diadopsi': 5
-    }
+        'password': '111'
     },
     'toko':{
         'id': 2, 
         'role': 'user', 
-        'password': '222',
-        'dashboard': {
-        'nama': 'sigit rendang',
-        'email': 'sigitrendang@gmail.com',
-        'jumlah_diadopsi': 1
-    }
+        'password': '222'
     }
 }
