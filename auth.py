@@ -1,15 +1,16 @@
 from data import users
 import inquirer
+import sys
 from utils import clear_terminal, input_validation
 def login_menu():
     while True:
+        clear_terminal()
         print("""
 Selamat datang di animal shelter adoption center!
 1. Sudah punya akun? -> Login
 2. Belum punya akun -> Sign Up
 3. Tutup aplikasi -> Exit
 """)
-
         question = [
             inquirer.List(
                 name= 'pick_regist',
@@ -19,6 +20,9 @@ Selamat datang di animal shelter adoption center!
             ) 
         ]
         answer = inquirer.prompt(question)
+        if not answer:
+            print("Menutup aplikasi...")
+            sys.exit()
         action = answer['pick_regist']
         
         if action == "Login":
