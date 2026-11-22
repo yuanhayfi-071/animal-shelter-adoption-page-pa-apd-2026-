@@ -72,6 +72,7 @@ def show_table(rows, headers, slots=10, showDetail=False):
             for row in rows:
                 shownList.append(row[0])
             show_aniDetail(shownList)
+            return
 
         action = input("Type 'n' to next, 'p' previous, or 'c' close.\n> ").strip().lower()
         if action == 'n' and page_num < total_pages - 1:
