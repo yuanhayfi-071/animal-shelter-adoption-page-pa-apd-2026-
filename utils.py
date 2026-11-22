@@ -1,7 +1,7 @@
 from tabulate import tabulate
 import os
 import time
-from data import animal_data, users, adoption_req
+from data import animal_data, users, adopsi_req
 import inquirer
 
 ANI_HEADER = ("Animal ID", "Name", "Species", "Available?")
@@ -29,27 +29,12 @@ def input_validation(req_type="str", msg="Input a value.\n> "):
                 return int(value)
             return value
         except ValueError as e:
-            print(e)
-
-def show_aniDetail(shownList):
-    questions = [
-        inquirer.List(
-            name = 'pilih_hewan',
-            message = "Pilih hewan untuk dicek detailnya!",
-            choices = shownList + ["Kembali"],
-            default = shownList[0]
-        )
-    ]
-    answers = inquirer.prompt(questions)
-    aniID = answers['pilih_hewan']
-    if aniID == "Kembali":
-        return
-    show_table(aniDetail_row(aniID), ANIDETAIL_HEADER)
+            print(e)  
 
 def show_dashboard(row, header):
     print(tabulate(row, header, tablefmt="grid"))
 
-def show_table(rows, headers, slots=10, showDetail=False):
+def show_table(rows, headers, slots=10):
     if not rows:
         print("Currently empty!")
         return None
@@ -65,13 +50,6 @@ def show_table(rows, headers, slots=10, showDetail=False):
         print("")
         print(f"Page {page_num + 1}/{total_pages}")
         print(tabulate(rows_inPage, headers, tablefmt="grid"))
-
-        if showDetail == True:
-            shownList = []
-            for row in rows:
-                shownList.append(row[0])
-            show_aniDetail(shownList)
-            return
 
         action = input("Type 'n' to next, 'p' previous, or 'c' close.\n> ").strip().lower()
         if action == 'n' and page_num < total_pages - 1:
@@ -96,20 +74,20 @@ def profile(session):
 
 def allAnimal_row(collection=animal_data):
     return [
-        [key, item['name'], item['species'], ('✅' if item['avail_adopt'] == True else '❌')]
+        [key, item['nama'], item['species'], ('✅' if item['avail_adopt'] == True else '❌')]
         for key, item in collection.items()
     ]
 
 def aniDetail_row(aniID):
     item = animal_data[aniID]
     return [
-        [aniID, item['name'], item['species'], item['variety'], f"{item['age'][0]} {item['age'][1]}", item['sex'], ('✅' if item['avail_adopt'] == True else '❌'), item['notes']]
+        [aniID, item['nama'], item['species'], item['variety'], f"{item['age'][0]} {item['age'][1]}", item['sex'], ('✅' if item['avail_adopt'] == True else '❌'), item['notes']]
     ]
 
 def adoptionRequest_row():
     return [
         [key, item['requester'], item['status']]
-        for key, item in adoption_req.items()
+        for key, item in adopsi_req.items()
     ]
 
 def userdata_row():
@@ -123,3 +101,22 @@ def detail_user_row(username):
     return [
         [username, item['dashboard']['nama'], item['dashboard']['email'], item['dashboard']['jumlah_diadopsi']]
     ]
+
+def saring_hewan(kriteria):
+    kriteria = kriteria.lower()
+    filtered_dict = {}
+    isi_kriteria = list(set([animal[kriteria] for animal in animal_data.values()]))
+    pertanyaan = [
+        inquirer.List(
+            name = "filterBy",
+            message = f"Pilih {kriteria} untuk disaring",
+            choices = isi_kriteria
+        )
+    ]
+    jawaban = inquirer.prompt(pertanyaan)
+    kriteria_terpilih = jawaban['filterBy'].lower()
+
+    for aniID, detail in animal_data.items():
+        if kriteria_terpilih in detail[kriteria].lower():
+           filtered_dict[aniID] = detail
+    return filtered_dict

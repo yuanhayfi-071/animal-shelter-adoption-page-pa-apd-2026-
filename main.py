@@ -14,6 +14,5 @@ def run_app():
             navigasi_admin()
         else:
             navigasi_user(session)
-
 if __name__ == "__main__":
     run_app()

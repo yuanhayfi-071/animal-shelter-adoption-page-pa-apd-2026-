@@ -1,5 +1,5 @@
 from utils import show_table, userdata_row, DATAUSER_HEADER, clear_terminal, show_table, adoptionRequest_row, ADOPTREQ_HEADER, input_validation
-from data import users, adoption_req, animal_data
+from data import users, adopsi_req, animal_data
 import inquirer
 
 def tambah_hewan():
@@ -119,8 +119,8 @@ def kelola_adopsi():
             return
         
         print(f"\nMENU KELOLA ADOPSI")
-        if adoption_req:
-            adoptRequest_list = list(set([animal for animal in adoption_req]))
+        if adopsi_req:
+            adoptRequest_list = list(set([animal for animal in adopsi_req]))
             questions = [
                 inquirer.List(
                     name = 'choose_request',
@@ -153,7 +153,7 @@ def kelola_adopsi():
             else:
                 print(f"Pengajuan adopsi {animal_data[chosen_request]['nama']} ditolak!")
                 animal_data[chosen_request]['avail_adopt'] = True
-            del(adoption_req[chosen_request])
+            del(adopsi_req[chosen_request])
 
 def navigasi_admin():
     menu = {
