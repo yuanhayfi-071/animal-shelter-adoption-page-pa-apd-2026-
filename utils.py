@@ -50,10 +50,9 @@ def show_dashboard(row, header):
     print(tabulate(row, header, tablefmt="grid"))
 
 def show_table(rows, headers, slots=10, showDetail=False):
-    print("")
     if not rows:
         print("Currently empty!")
-        return
+        return None
 
     total_pages = (len(rows) + slots - 1) // slots #hitung pages dg. pembulatan ke atas
     page_num = 0

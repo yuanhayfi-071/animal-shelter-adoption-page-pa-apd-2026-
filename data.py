@@ -1,6 +1,6 @@
 animal_data = {
     "cat1":{
-        "name":"Matcha Latte",
+        'nama':"Matcha Latte",
         "species":"Kucing",
         "variety":"Mujaer",
         "age":[1, "Bulan"],
@@ -9,7 +9,7 @@ animal_data = {
         "notes":"Matcha Latte suka minum matcha."
     },
     "cat2":{
-        "name":"Nyan Kitty",
+        'nama':"Nyan Kitty",
         "species":"Kucing",
         "variety":"Kucing Oren",
         "age":[3, "Tahun"],
@@ -18,7 +18,7 @@ animal_data = {
         "notes":"Grasak-grusuk."
     },
     "redpanda1":{
-        "name":"Uratanuki",
+        'nama':"Uratanuki",
         "species":"Red Panda",
         "variety":"Yokai",
         "age":[300, "Tahun"],

@@ -3,45 +3,33 @@ from utils import clear_terminal, allAnimal_row, show_table, ANI_HEADER, profile
 import inquirer
 import sys
 
-def user_menu(session):
+def navigasi_user(session):
     clear_terminal(1.5, "Membersihkan terminal...")
     while True:
         print("""
 MENU NAVIGASI PENGGUNA
-1. Profil Saya
-2. Telusur, Cari, & Saring
-3. Ajukan Adopsi
-4. Kembali
+1. Telusur, Cari, & Saring
+2. Ajukan Adopsi
+3. Kembali
 """)
         question = [
             inquirer.List(
                 name = 'navigate_to',
                 message = 'Apa yang ingin anda lakukan?',
-                choices = ['Profil Saya','Telusur, Cari, & Saring','Ajukan Adopsi', 'Kembali'],
-                default = 'My Profile'
+                choices = ['Telusur, Cari, & Saring','Ajukan Adopsi', 'Kembali']
             )
         ]
-        try:
-            answer = inquirer.prompt(question)
-            action = answer['navigate_to']
-            if answer is None:
-                print("\nDibatalkan oleh pengguna.")
-                sys.exit(0)
-            elif action == 'Profil Saya':
-                clear_terminal(0, None)
-                profile(session)
-            elif action == 'Telusur, Cari, & Saring':
-                clear_terminal(0, None)
-                search_filter()
-            elif action == 'Ajukan Adopsi':
-                clear_terminal(0, None)
-                adoption(session)
-            elif action == 'Kembali':
-                clear_terminal(1.5, "Mengembalikan ke halaman login...")
-                return
-        except KeyboardInterrupt:
-            print("\nProgram dihentikan. Sampai jumpa!")
-            sys.exit(0)
+        answer = inquirer.prompt(question)
+        action = answer['navigate_to']
+        if answer is None or action == 'Kembali':
+            clear_terminal(1.5, "Mengembalikan ke halaman login...")
+            return
+        elif action == 'Telusur, Cari, & Saring':
+            clear_terminal(0, None)
+            search_filter()
+        elif action == 'Ajukan Adopsi':
+            clear_terminal(0, None)
+            adoption(session)
 
 def search_filter():
     while True:
