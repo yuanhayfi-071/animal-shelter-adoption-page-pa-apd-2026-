@@ -1,34 +1,34 @@
 animal_data = {
     "cat1":{
-        'nama':"Matcha Latte",
+        "nama":"Matcha Latte",
         "species":"Kucing",
         "variety":"Mujaer",
-        "age":[1, "Bulan"],
+        "age":"1 Bulan",
         "sex":"Betina",
         "avail_adopt": True,
         "notes":"Matcha Latte suka minum matcha."
     },
     "cat2":{
-        'nama':"Nyan Kitty",
+        "nama":"Nyan Kitty",
         "species":"Kucing",
         "variety":"Kucing Oren",
-        "age":[3, "Tahun"],
+        "age":"3 Tahun",
         "sex":"Jantan",
         "avail_adopt": True,
         "notes":"Grasak-grusuk."
     },
     "redpanda1":{
-        'nama':"Uratanuki",
+        "nama":"Uratanuki",
         "species":"Red Panda",
         "variety":"Yokai",
-        "age":[300, "Tahun"],
+        "age":"300 Tahun",
         "sex":"Jantan",
         "avail_adopt": True,
         "notes":"Yang ini ngejar, ya."
     }
 }
 
-adoption_req = {}
+adopsi_req = {}
 
 users = {
     'tiki':{
