@@ -1,4 +1,4 @@
-from utils import show_table, userdata_row, DATAUSER_HEADER, detail_user_row, DETAILUSER_HEADER, show_table, adoptionRequest_row, ADOPTREQ_HEADER, input_validation
+from utils import show_table, userdata_row, DATAUSER_HEADER, detail_user_row, DETAILUSER_HEADER, show_table, adoptionRequest_row, ADOPTREQ_HEADER, input_validation, daftar_username_row, DAFTAR_USERNAME_HEADER
 from data import users, adoption_req, animal_data
 import inquirer
 
@@ -6,16 +6,20 @@ def data_user():
     show_table(userdata_row(), DATAUSER_HEADER)
 
 def detail_user():
+    show_table(daftar_username_row(), DAFTAR_USERNAME_HEADER)
     username = input("input username to see the detail user.\n> ").lower()
-    show_table(detail_user_row(username), DETAILUSER_HEADER)
-
+    if username in users:
+        show_table(detail_user_row(username), DETAILUSER_HEADER)
+    else:
+        print(f'user {username} tidak ditemukan')
+    
 def delete_user():
     username_list = list(set([user for user in users]))
     question = [
         inquirer.List(
             name="choosen user",
-            message="choose user to delete",
-            choices=username_list,
+            message="pilih user yang ingin dihapus atau kembali",
+            choices=username_list + ['kembali'],
             default=username_list[0]
     )
     ]
@@ -177,4 +181,3 @@ def menu_admin():
             break
 
         menu[jawaban["pilihan"]]()
-        del(adoption_req[chosen_request])

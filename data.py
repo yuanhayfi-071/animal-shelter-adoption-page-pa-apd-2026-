@@ -38,7 +38,7 @@ users = {
         'dashboard': {
         'nama': 'ho lee shit',
         'email': 'holeeshit@gmail.com',
-        'jumlah diadopsi': 5
+        'jumlah_diadopsi': 5
     }
     },
     'toko':{

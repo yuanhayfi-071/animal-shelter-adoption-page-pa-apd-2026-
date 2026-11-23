@@ -10,12 +10,13 @@ DASHBOARD_HEADER = ("Nama", "Email", "Jumlah diadopsi")
 ADOPTREQ_HEADER = ("ID Hewan", "Pengaju", "Status")
 DATAUSER_HEADER = ("Username", "ID", "Role")
 DETAILUSER_HEADER = ("Username", "Nama", "Email", "Jumlah diadopsi")
+DAFTAR_USERNAME_HEADER = (["Daftar Username"])
 
 def clear_terminal(count=1, msg="Clearing terminal..."):
     if msg != None:
         print(f"\n{msg}")
     time.sleep(count)
-    os.system('cls' if os.name == 'nt' else 'clear')
+    os.system("cls || clear")
 
 def input_validation(req_type="str", msg="Input a value.\n> "):
     while True:
@@ -119,7 +120,12 @@ def userdata_row():
     ]
 
 def detail_user_row(username):
+    if username not in users:
+        return None
     item = users[username]
     return [
         [username, item['dashboard']['nama'], item['dashboard']['email'], item['dashboard']['jumlah_diadopsi']]
-    ]
+        ]
+
+def daftar_username_row():
+    return [[key] for key in users]

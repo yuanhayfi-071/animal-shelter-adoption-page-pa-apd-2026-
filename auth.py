@@ -2,6 +2,7 @@ from data import users
 import inquirer
 from utils import clear_terminal, input_validation
 def login_menu():
+    clear_terminal()
     while True:
         print("""
 Selamat datang di animal shelter adoption center!
