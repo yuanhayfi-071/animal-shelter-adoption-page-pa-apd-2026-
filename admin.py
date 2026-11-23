@@ -1,6 +1,4 @@
-from utils import show_table, userdata_row, DATAUSER_HEADER, detail_user_row, DETAILUSER_HEADER, show_table, adoptionRequest_row, ADOPTREQ_HEADER, input_validation, daftar_username_row, DAFTAR_USERNAME_HEADER
-from data import users, adoption_req, animal_data
-from utils import show_table, userdata_row, DATAUSER_HEADER, clear_terminal, show_table, adoptionRequest_row, ADOPTREQ_HEADER, input_validation
+from utils import show_table, userdata_row, DATAUSER_HEADER, clear_terminal, show_table, adoptionRequest_row, ADOPTREQ_HEADER, input_validation, daftar_username_row, DAFTAR_USERNAME_HEADER, detail_user_row, DETAILUSER_HEADER
 from data import users, adopsi_req, animal_data
 import inquirer
 
@@ -30,7 +28,7 @@ def delete_user():
     if choosen_user in users:
         del users[choosen_user]
         print(f"user {choosen_user} berhasil dihapus")
-
+        
 def tambah_hewan():
     idbaru = input_validation(req_type="str", msg = "Tolong masukkan id hewan yang baru. \n> ")
     namahewanbaru = input_validation(req_type="str", msg = "Tolong masukkan nama hewan yang baru.\n> ")
@@ -202,8 +200,6 @@ def navigasi_admin():
         jawaban = inquirer.prompt(pertanyaan)
         if not jawaban or jawaban["pilihan"] == "Kembali":
             return
-
-        menu[jawaban["pilihan"]]()
 
         menu[jawaban["pilihan"]]() #panggil menu yg dipilih
         clear_terminal(1.5, "Mengembalikan ke navigasi...")

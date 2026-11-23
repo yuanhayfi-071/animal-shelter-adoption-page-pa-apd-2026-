@@ -16,7 +16,7 @@ def clear_terminal(count=1, msg="Clearing terminal..."):
     if msg != None:
         print(f"\n{msg}")
     time.sleep(count)
-    os.system("cls || clear")
+    os.system('cls' if os.name == 'nt' else 'clear')
 
 def input_validation(req_type="str", msg="Input a value.\n> "):
     while True:
@@ -105,6 +105,9 @@ def detail_user_row(username):
         [username, item['dashboard']['nama'], item['dashboard']['email'], item['dashboard']['jumlah_diadopsi']]
     ]
 
+def daftar_username_row():
+    return [[key] for key in users]
+
 def saring_hewan(kriteria):
     kriteria = kriteria.lower()
     filtered_dict = {}
@@ -123,6 +126,3 @@ def saring_hewan(kriteria):
         if kriteria_terpilih in detail[kriteria].lower():
            filtered_dict[aniID] = detail
     return filtered_dict
-
-def daftar_username_row():
-    return [[key] for key in users]
