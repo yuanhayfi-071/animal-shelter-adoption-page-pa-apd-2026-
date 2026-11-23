@@ -2,6 +2,7 @@ from data import users
 import inquirer
 import sys
 from utils import clear_terminal, input_validation
+
 def login_menu():
     while True:
         clear_terminal()

@@ -1,5 +1,5 @@
 from data import animal_data, adopsi_req
-from utils import saring_hewan, clear_terminal, allAnimal_row, show_table, ANI_HEADER, aniDetail_row, ANIDETAIL_HEADER
+from utils import saring_hewan, clear_terminal, show_table, ANIMAL_BARIS, ANIMAL_DETAIL_BARIS
 import inquirer
 import sys
 
@@ -56,7 +56,7 @@ HALAMAN TELUSUR, CARI, SARING
             clear_terminal(0, None)
             continue
         else:
-            show_table(allAnimal_row(filtered_list), ANI_HEADER)
+            show_table(filtered_list, ANIMAL_BARIS)
 
         check_aniDetail(filtered_list)
         return filtered_list
@@ -73,21 +73,21 @@ def check_aniDetail(filtered_list):
     aniID = answers['pilih_hewan']
     if not answers or aniID == "Kembali":
         return
-    show_table(aniDetail_row(aniID), ANIDETAIL_HEADER)
+    show_table(aniID, ANIMAL_DETAIL_BARIS)
 
 def ajukan_adopsi(filtered_list, session):
     pertanyaan = [
         inquirer.List(
             name = "pilih_hewan",
             message = "Ajukan adopsi untuk hewan mana?",
-            choices = [aniID for aniID in filtered_list.keys()] + ["Kembali"]
+            choices = [aniID for aniID in filtered_list.keys() if animal_data[aniID]['avail_adopt']] + ["Kembali"]
         )
     ]
     jawaban = inquirer.prompt(pertanyaan)
     pilihan_hewan = jawaban['pilih_hewan']
     if not jawaban or pilihan_hewan == "Kembali":
         return
-    adopsi_req[pilihan_hewan] = {'requester': session, 'status': 'Pending'}
+    adopsi_req[pilihan_hewan] = {'pengaju': session, 'status': 'Pending'}
     animal_data[pilihan_hewan]['avail_adopt'] = False
     print(f"Permintaan adopsi {animal_data[pilihan_hewan]['nama']} diajukan!")
     input("Masukkan apa saja untuk kembali.\n> ")

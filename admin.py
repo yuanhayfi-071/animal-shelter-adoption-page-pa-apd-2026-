@@ -1,19 +1,20 @@
-from utils import show_table, userdata_row, DATAUSER_HEADER, clear_terminal, show_table, adoptionRequest_row, ADOPTREQ_HEADER, input_validation, daftar_username_row, DAFTAR_USERNAME_HEADER, detail_user_row, DETAILUSER_HEADER
+from utils import show_table, clear_terminal, input_validation, USER_BARIS, ANIMAL_BARIS, ANIMAL_DETAIL_BARIS, ADOPT_REQ_BARIS
 from data import users, adopsi_req, animal_data
 import inquirer
 
 def data_user():
-    show_table(userdata_row(), DATAUSER_HEADER)
+    show_table(users, USER_BARIS, berhalaman=False)
 
-def detail_user():
-    show_table(daftar_username_row(), DAFTAR_USERNAME_HEADER)
-    username = input("input username to see the detail user.\n> ").lower()
-    if username in users:
-        show_table(detail_user_row(username), DETAILUSER_HEADER)
-    else:
-        print(f'user {username} tidak ditemukan')
+# def detail_user():
+#     show_table()
+#     username = input("input username to see the detail user.\n> ").lower()
+#     if username in users:
+#         show_table(detail_user_row(username), DETAILUSER_HEADER)
+#     else:
+#         print(f'user {username} tidak ditemukan')
     
 def delete_user():
+    data_user()
     username_list = list(set([user for user in users]))
     question = [
         inquirer.List(
@@ -89,7 +90,7 @@ def kelola_user():
     while True:
         clear_terminal()
         print(f"\nMENU KELOLA USER")
-        show_table(userdata_row(), DATAUSER_HEADER)
+        show_table(users, USER_BARIS, berhalaman=False)
         print("")
         pertanyaan = [
             inquirer.List(
@@ -141,8 +142,10 @@ def kelola_hewan():
 def kelola_adopsi():
     while True:
         clear_terminal()
-        adaRequest = show_table(adoptionRequest_row(), ADOPTREQ_HEADER)
-        if not adaRequest:
+        show_table(adopsi_req, ADOPT_REQ_BARIS, berhalaman=False)
+        if not adopsi_req:
+            print("Belum ada pengajuan adopsi!")
+            input("Masukkan apa saja untuk kembali.\n> ")
             return
         
         print(f"\nMENU KELOLA ADOPSI")
@@ -152,8 +155,7 @@ def kelola_adopsi():
                 inquirer.List(
                     name = 'choose_request',
                     message = 'Pilih pengajuan atau kembali',
-                    choices = adoptRequest_list + ['Kembali'],
-                    default = adoptRequest_list[0]
+                    choices = adoptRequest_list + ['Kembali']
                 )
             ]
             answers = inquirer.prompt(questions)
