@@ -34,11 +34,21 @@ users = {
     'tiki':{
         'id': 1, 
         'role': 'admin', 
-        'password': '111'
+        'password': '111', 
+        'dashboard': {
+        'nama': 'ho lee shit',
+        'email': 'holeeshit@gmail.com',
+        'jumlah_diadopsi': 5
+    }
     },
     'toko':{
         'id': 2, 
         'role': 'user', 
-        'password': '222'
+        'password': '222',
+        'dashboard': {
+        'nama': 'sigit rendang',
+        'email': 'sigitrendang@gmail.com',
+        'jumlah_diadopsi': 1
+    }
     }
 }
