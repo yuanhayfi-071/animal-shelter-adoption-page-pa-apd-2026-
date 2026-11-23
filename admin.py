@@ -4,15 +4,7 @@ import inquirer
 
 def data_user():
     show_table(users, USER_BARIS, berhalaman=False)
-
-# def detail_user():
-#     show_table()
-#     username = input("input username to see the detail user.\n> ").lower()
-#     if username in users:
-#         show_table(detail_user_row(username), DETAILUSER_HEADER)
-#     else:
-#         print(f'user {username} tidak ditemukan')
-    
+   
 def delete_user():
     data_user()
     username_list = list(set([user for user in users]))
