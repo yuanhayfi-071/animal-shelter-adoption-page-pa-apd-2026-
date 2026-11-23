@@ -1,6 +1,87 @@
-from utils import show_table, userdata_row, DATAUSER_HEADER, detail_user_row, DETAILUSER_HEADER, show_table, adoptionRequest_row, ADOPTREQ_HEADER, input_validation
+from utils import (
+    show_table, userdata_row, DATAUSER_HEADER,
+    detail_user_row, DETAILUSER_HEADER,
+    adoptionRequest_row, ADOPTREQ_HEADER,
+    input_validation,
+)
 from data import users, adoption_req, animal_data
 import inquirer
+
+JENIS_HEWAN = [
+    "Kucing", "Anjing", "Kelinci", "Hamster", "Marmut",
+    "Burung Beo", "Kenari", "Ikan Koi", "Ikan Cupang", "Kura-kura",
+    "Iguana", "Ular", "Tikus", "Landak Mini", "Sugar Glider",
+]
+
+ANIMAL_HEADER = ["ID", "Nama", "Spesies", "Varietas", "Umur", "Kelamin", "Tersedia", "Catatan"]
+
+def konfirmasi(pesan):
+    """Tampilkan konfirmasi Ya/Tidak. Return True jika user memilih Ya."""
+    jawaban = inquirer.prompt([
+        inquirer.Confirm("ok", message=pesan, default=False)
+    ])
+    return bool(jawaban and jawaban["ok"])
+
+def format_umur(umur):
+    """Umur bisa berupa list [3, 'tahun'] atau string."""
+    if isinstance(umur, (list, tuple)):
+        return " ".join(str(x) for x in umur)
+    return str(umur)
+
+def parse_umur(teks):
+    """Ubah '3 tahun' menjadi [3, 'tahun']. Return None jika format salah."""
+    bagian = teks.split()
+    if len(bagian) < 2 or not bagian[0].isdigit():
+        return None
+    bagian[0] = int(bagian[0])
+    return bagian
+
+def baris_hewan(data):
+    """Ubah dict hewan menjadi baris tabel."""
+    return [
+        [
+            id_hewan,
+            h["name"],
+            h["species"],
+            h["variety"],
+            format_umur(h["age"]),
+            h["sex"],
+            "Ya" if h["avail_adopt"] else "Tidak",
+            h["notes"],
+        ]
+        for id_hewan, h in data.items()
+    ]
+
+def pilih_hewan(pesan):
+    """Pilih hewan dari daftar. Return id hewan atau None."""
+    if not animal_data:
+        print("Belum ada data hewan.")
+        return None
+    pilihan = [
+        (f"{id_hewan} - {h['name']} ({h['species']})", id_hewan)
+        for id_hewan, h in animal_data.items()
+    ]
+    pilihan.append(("Kembali", None))
+    jawaban = inquirer.prompt([
+        inquirer.List("hewan", message=pesan, choices=pilihan)
+    ])
+    return jawaban["hewan"] if jawaban else None
+
+def buat_id_hewan(spesies):
+    """
+    Format id: spesies(n+1), n = jumlah hewan spesies tsb saat ini.
+    Contoh: kucing3. Jika bentrok (misal setelah ada yang dihapus),
+    nomor dinaikkan sampai id benar-benar unik.
+    """
+    prefix = spesies.lower().replace(" ", "")
+    n = sum(
+        1 for h in animal_data.values()
+        if h["species"].lower() == spesies.lower()
+    )
+    nomor = n + 1
+    while f"{prefix}{nomor}" in animal_data:
+        nomor += 1
+    return f"{prefix}{nomor}"
 
 def data_user():
     show_table(userdata_row(), DATAUSER_HEADER)
@@ -10,110 +91,226 @@ def detail_user():
     show_table(detail_user_row(username), DETAILUSER_HEADER)
 
 def delete_user():
-    username_list = list(set([user for user in users]))
-    question = [
+    if not users:
+        print("Belum ada user.")
+        return
+    username_list = list(users)
+    answer = inquirer.prompt([
         inquirer.List(
-            name="choosen user",
+            name="choosen_user",
             message="choose user to delete",
             choices=username_list,
-            default=username_list[0]
-    )
-    ]
-    answer = inquirer.prompt(question)
-    choosen_user = answer['choosen user'].lower()
+            default=username_list[0],
+        )
+    ])
+    if not answer:
+        return
+    choosen_user = answer["choosen_user"].lower()
     if choosen_user in users:
+        if not konfirmasi(f"Yakin ingin menghapus user '{choosen_user}'?"):
+            print("Penghapusan user dibatalkan.")
+            return
         del users[choosen_user]
         print(f"user {choosen_user} berhasil dihapus")
 
-def tambah_hewan():
-    idbaru = input_validation(req_type="str", msg = "Tolong masukkan id hewan yang baru. \n> ")
-    namahewanbaru = input_validation(req_type="str", msg = "Tolong masukkan nama hewan yang baru.\n> ")
-    namaspeciesbaru = input_validation(req_type="str", msg = "Tolong masukkan nama species yang baru.\n> ") 
-    namavarietasbaru = input_validation(req_type="str", msg = "Tolong masukkan nama varietas yang baru.\n> ")
-    umurbaru = input_validation(req_type="str", msg = "Tolong masukkan umur baru yang baru(3 tahun, 10 bulan, dll).\n> ") 
-    namajeniskelaminbaru = input_validation(req_type="str", msg = "Tolong masukkan nama jenis kelamin hewan baru.\n> ")
-    catatanbaru = input_validation(req_type="str", msg = "Tolong masukkan catatan baru. \n> ")
+def cari_filter_hewan():
+    """Menu search & filter hewan."""
+    while True:
+        jawaban = inquirer.prompt([
+            inquirer.List(
+                "mode",
+                message="Cari / filter hewan",
+                choices=[
+                    "Cari berdasarkan nama",
+                    "Filter berdasarkan jenis",
+                    "Filter berdasarkan ketersediaan adopsi",
+                    "Kembali",
+                ],
+            )
+        ])
+        if not jawaban or jawaban["mode"] == "Kembali":
+            return
 
-    umurbaru = umurbaru.split()
-    if umurbaru[0].isdigit:
-        umurbaru[0] = int(umurbaru[0])
-    else: 
-        print("kata pertama harus berupa angka!")
+        mode = jawaban["mode"]
+        if mode == "Cari berdasarkan nama":
+            kata = input_validation(req_type="str", msg="Masukkan kata kunci nama.\n> ").lower()
+            hasil = {i: h for i, h in animal_data.items() if kata in h["name"].lower()}
+        elif mode == "Filter berdasarkan jenis":
+            j = inquirer.prompt([
+                inquirer.List("jenis", message="Pilih jenis hewan", choices=JENIS_HEWAN)
+            ])
+            if not j:
+                continue
+            hasil = {
+                i: h for i, h in animal_data.items()
+                if h["species"].lower() == j["jenis"].lower()
+            }
+        else:
+            j = inquirer.prompt([
+                inquirer.List("status", message="Tampilkan hewan yang", choices=["Tersedia", "Tidak tersedia"])
+            ])
+            if not j:
+                continue
+            tersedia = j["status"] == "Tersedia"
+            hasil = {i: h for i, h in animal_data.items() if h["avail_adopt"] == tersedia}
+
+        if hasil:
+            show_table(baris_hewan(hasil), ANIMAL_HEADER)
+        else:
+            print("Tidak ada hewan yang cocok.")
+
+def lihat_daftar_hewan():
+    """Tampilkan semua hewan, lalu bisa lanjut ke search & filter."""
+    if animal_data:
+        show_table(baris_hewan(animal_data), ANIMAL_HEADER)
+    else:
+        print("Belum ada data hewan.")
+
+    jawaban = inquirer.prompt([
+        inquirer.List(
+            "lanjut",
+            message="Pilih aksi",
+            choices=["Cari & filter hewan", "Kembali"],
+        )
+    ])
+    if jawaban and jawaban["lanjut"] == "Cari & filter hewan":
+        cari_filter_hewan()
+
+def tambah_hewan():
+    j = inquirer.prompt([
+        inquirer.List("jenis", message="Pilih jenis hewan", choices=JENIS_HEWAN + ["Batal"])
+    ])
+    if not j or j["jenis"] == "Batal":
         return
-     
-    animal_data[idbaru] = {
-        "name": namahewanbaru,
-        "species": namaspeciesbaru,
-        "variety": namavarietasbaru,
-        "age": umurbaru,
-        "sex": namajeniskelaminbaru,
+    spesies = j["jenis"]
+
+    id_baru = buat_id_hewan(spesies)
+    print(f"ID hewan otomatis: {id_baru}")
+
+    nama = input_validation(req_type="str", msg="Tolong masukkan nama hewan yang baru. \n> ")
+    varietas = input_validation(req_type="str", msg="Tolong masukkan nama varietas yang baru. \n> ")
+    while True:
+        umur_teks = input_validation(req_type="str", msg="Tolong masukkan umur hewan baru (3 tahun, 10 bulan, dll). \n> ")
+        umur = parse_umur(umur_teks)
+        if umur:
+            break
+        print("Format salah! Kata pertama harus berupa angka, lalu satuan (contoh: 3 tahun).")
+    kelamin = input_validation(req_type="str", msg="Tolong masukkan jenis kelamin hewan baru. \n> ")
+    catatan = input_validation(req_type="str", msg="Tolong masukkan catatan baru. \n> ")
+
+    print(f"\nID: {id_baru} | Nama: {nama} | Spesies: {spesies} | Varietas: {varietas} "
+          f"| Umur: {format_umur(umur)} | Kelamin: {kelamin} | Catatan: {catatan}")
+    if not konfirmasi("Simpan data hewan ini?"):
+        print("Penambahan hewan dibatalkan.")
+        return
+
+    animal_data[id_baru] = {
+        "name": nama,
+        "species": spesies,
+        "variety": varietas,
+        "age": umur,
+        "sex": kelamin,
         "avail_adopt": True,
-        "notes": catatanbaru,
+        "notes": catatan,
     }
+    print(f"Hewan {nama} dengan id {id_baru} berhasil ditambahkan!")
 
 def hapus_hewan():
-    hewanyangmaudihapus = input_validation(req_type="str", msg = "Masukkan id hewan yang ingin dihapus. \n> ")
-    if hewanyangmaudihapus in animal_data:
-        del animal_data[hewanyangmaudihapus]
-        print(f"{hewanyangmaudihapus} berhasil dihapus!")
-    else: 
-        print("id tersebut tidak ditemukan!")
+    id_hewan = pilih_hewan("Pilih hewan yang ingin dihapus")
+    if id_hewan is None:
+        return
+    nama = animal_data[id_hewan]["name"]
+    if not konfirmasi(f"Yakin ingin menghapus {nama} ({id_hewan})?"):
+        print("Penghapusan hewan dibatalkan.")
+        return
+    del animal_data[id_hewan]
+    adoption_req.pop(id_hewan, None)
+    print(f"{id_hewan} berhasil dihapus!")
 
 def edit_hewan():
-    hewanyangingindiedit = input_validation(req_type="str", msg = "Masukkan id hewan yang ingin diedit")
-    if hewanyangingindiedit not in animal_data:
-        print("id tersebut tidak ditemukan!")
+    id_hewan = pilih_hewan("Pilih hewan yang ingin diedit")
+    if id_hewan is None:
         return
-        
-    daftaratribut = ["name", "species", "variety", "age", "sex", "avail_adopt", "notes"]
-    questions = [
-        inquirer.List(
-            name = 'pilih atribut',
-            message = 'pilih atribut yang ingin diedit',
-            choices = daftaratribut,
-            default = daftaratribut[0]
-        )
-    ]
 
-    jawaban = inquirer.prompt(questions)
-    atributyangterpilih = jawaban['pilih atribut']
-    if hewanyangingindiedit in animal_data:
-        animal_data[hewanyangingindiedit][atributyangterpilih] = input_validation(req_type="str", msg = "Masukkan nilai atribut baru")
-        print(f"atribut {atributyangterpilih} berhasil diedit!")
+    atribut_list = ["name", "species", "variety", "age", "sex", "avail_adopt", "notes"]
+    jawaban = inquirer.prompt([
+        inquirer.List("atribut", message="Pilih atribut yang ingin diedit", choices=atribut_list)
+    ])
+    if not jawaban:
+        return
+    atribut = jawaban["atribut"]
+
+    if atribut == "species":
+        j = inquirer.prompt([
+            inquirer.List("v", message="Pilih jenis baru", choices=JENIS_HEWAN)
+        ])
+        if not j:
+            return
+        nilai_baru = j["v"]
+    elif atribut == "avail_adopt":
+        j = inquirer.prompt([
+            inquirer.List("v", message="Tersedia untuk adopsi?", choices=["Ya", "Tidak"])
+        ])
+        if not j:
+            return
+        nilai_baru = j["v"] == "Ya"
+    elif atribut == "age":
+        while True:
+            teks = input_validation(req_type="str", msg="Masukkan umur baru (contoh: 3 tahun). \n> ")
+            nilai_baru = parse_umur(teks)
+            if nilai_baru:
+                break
+            print("Format salah! Kata pertama harus berupa angka.")
+    else:
+        nilai_baru = input_validation(req_type="str", msg="Masukkan nilai atribut baru. \n> ")
+
+    lama = animal_data[id_hewan][atribut]
+    lama_str = format_umur(lama) if atribut == "age" else lama
+    baru_str = format_umur(nilai_baru) if atribut == "age" else nilai_baru
+    if not konfirmasi(f"Ubah {atribut} dari '{lama_str}' menjadi '{baru_str}'?"):
+        print("Perubahan dibatalkan.")
+        return
+
+    animal_data[id_hewan][atribut] = nilai_baru
+    print(f"atribut {atribut} berhasil diedit!")
 
 def check_adoptRequest():
     show_table(adoptionRequest_row(), ADOPTREQ_HEADER)
 
 def manage_adoptRequest():
     if adoption_req:
-        adoptRequest_list = list(set([animal for animal in adoption_req]))
+        adoptRequest_list = list(adoption_req)
         questions = [
             inquirer.List(
-                name = 'choose_request',
-                message = 'Pilih pengajuan atau kembali',
-                choices = adoptRequest_list + ['Kembali'],
-                default = adoptRequest_list[0]
+                name="choose_request",
+                message="Pilih pengajuan atau kembali",
+                choices=adoptRequest_list + ["Kembali"],
+                default=adoptRequest_list[0],
             ),
             inquirer.List(
-                name = 'accept?',
-                message  ='Setujui pengajuan?',
-                choices = ['Ya', 'Tidak'],
-                default = 'Ya'
-            )
+                name="accept?",
+                message="Setujui pengajuan?",
+                choices=["Ya", "Tidak"],
+                default="Ya",
+            ),
         ]
         answers = inquirer.prompt(questions)
-        chosen_request = answers['choose_request']
-        accepted = answers['accept?']
-        if chosen_request == 'Kembali':
+        if not answers:
+            return
+        chosen_request = answers["choose_request"]
+        accepted = answers["accept?"]
+        if chosen_request == "Kembali":
             return
         if accepted == "Ya":
             teradopsi = animal_data.pop(chosen_request)
             print(f"Pengajuan adopsi {teradopsi['name']} disetujui!")
         else:
             print(f"Pengajuan adopsi {animal_data[chosen_request]['name']} ditolak!")
-            animal_data[chosen_request]['avail_adopt'] = True
-        del(adoption_req[chosen_request])
-        
+            animal_data[chosen_request]["avail_adopt"] = True
+        del adoption_req[chosen_request]
+    else:
+        print("Tidak ada pengajuan adopsi.")
+
 def menu_user():
     aksi = {
         "Lihat data user": data_user,
@@ -124,6 +321,7 @@ def menu_user():
 
 def menu_hewan():
     aksi = {
+        "Lihat daftar hewan": lihat_daftar_hewan,
         "Tambah hewan": tambah_hewan,
         "Edit hewan": edit_hewan,
         "Hapus hewan": hapus_hewan,
