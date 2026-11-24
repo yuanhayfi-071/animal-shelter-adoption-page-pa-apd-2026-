@@ -34,21 +34,51 @@ users = {
     'tiki':{
         'id': 1, 
         'role': 'admin', 
-        'password': '111', 
-        'dashboard': {
-        'nama': 'ho lee shit',
-        'email': 'holeeshit@gmail.com',
-        'jumlah_diadopsi': 5
-    }
+        'password': '111'
     },
     'toko':{
         'id': 2, 
         'role': 'user', 
-        'password': '222',
-        'dashboard': {
-        'nama': 'sigit rendang',
-        'email': 'sigitrendang@gmail.com',
-        'jumlah_diadopsi': 1
-    }
-    }
+        'password': '222'
+    },
+    'alhaitham':{
+        'id': 3,
+        'role': 'user',
+        'password': 'lightoffoliarincision'
+    },
+    'kaveh':{
+            'id': 4,
+            'role': 'user',
+            'password': 'kaveh123'
+        },
+    'dravigndr':{
+            'id': 5,
+            'role': 'user',
+            'password': 'dawnwinery'
+        },
+    'vedrfolnir':{
+            'id': 6,
+            'role': 'user',
+            'password': 'thevisionary',
+        },
+    'ildottore':{
+            'id': 7,
+            'role':'user',
+            'password': 'zandikthedoctor',
+        },
+    'yingxing':{
+            'id': 8,
+            'role': 'user',
+            'password': 'furnancemaster',
+        },
+    'anaxagoras':{
+            'id': 9,
+            'role': 'user',
+            'password': 'SkeMma720',
+        },
+    'phaeton':{
+            'id': 10,
+            'role': 'user',
+            'password': 'wisebelle2026',
+        }
 }
