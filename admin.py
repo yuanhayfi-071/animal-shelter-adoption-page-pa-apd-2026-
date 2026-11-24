@@ -1,15 +1,5 @@
-<<<<<<< HEAD
-from utils import (
-    show_table, userdata_row, DATAUSER_HEADER,
-    detail_user_row, DETAILUSER_HEADER,
-    adoptionRequest_row, ADOPTREQ_HEADER,
-    input_validation,
-)
-from data import users, adoption_req, animal_data
-=======
 from utils import show_table, clear_terminal, input_validation, USER_BARIS, ADOPT_REQ_BARIS
 from data import users, adopsi_req, animal_data
->>>>>>> bf5136aaa997ef4f5c97323913dffbfdc352799e
 import inquirer
 
 JENIS_HEWAN = [
@@ -57,14 +47,6 @@ def baris_hewan(data):
         ]
         for id_hewan, h in data.items()
 =======
-# def detail_user():
-#     show_table()
-#     username = input("input username to see the detail user.\n> ").lower()
-#     if username in users:
-#         show_table(detail_user_row(username), DETAILUSER_HEADER)
-#     else:
-#         print(f'user {username} tidak ditemukan')
-    
 def delete_user():
     data_user()
     username_list = list(set([user for user in users]))
