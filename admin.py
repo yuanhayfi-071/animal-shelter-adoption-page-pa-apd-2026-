@@ -94,7 +94,7 @@ def delete_user():
         print("Belum ada user.")
         return
     username_list = list(users)
-    answer = inquirer.prompt([
+    question = [
         inquirer.List(
             name="choosen user",
             message="pilih user yang ingin dihapus atau kembali",
@@ -221,7 +221,7 @@ def hapus_hewan():
         print("Penghapusan hewan dibatalkan.")
         return
     del animal_data[id_hewan]
-    adoption_req.pop(id_hewan, None)
+    adopsi_req.pop(id_hewan, None)
     print(f"{id_hewan} berhasil dihapus!")
 
 def edit_hewan():
