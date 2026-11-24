@@ -1,4 +1,4 @@
-from utils import show_table, clear_terminal, input_validation, USER_BARIS, ANIMAL_BARIS, ANIMAL_DETAIL_BARIS, ADOPT_REQ_BARIS
+from utils import show_table, clear_terminal, input_validation, USER_BARIS, ADOPT_REQ_BARIS
 from data import users, adopsi_req, animal_data
 import inquirer
 
@@ -20,8 +20,7 @@ def delete_user():
         inquirer.List(
             name="choosen user",
             message="pilih user yang ingin dihapus atau kembali",
-            choices=username_list + ['kembali'],
-            default=username_list[0]
+            choices=username_list + ['kembali']
     )
     ]
     answer = inquirer.prompt(question)
