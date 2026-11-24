@@ -1,34 +1,34 @@
 animal_data = {
     "cat1":{
-        "name":"Matcha Latte",
+        "nama":"Matcha Latte",
         "species":"Kucing",
         "variety":"Mujaer",
-        "age":[1, "Month"],
-        "sex":"Female",
+        "age":"1 Bulan",
+        "sex":"Betina",
         "avail_adopt": True,
         "notes":"Matcha Latte suka minum matcha."
     },
     "cat2":{
-        "name":"Nyan Kitty",
+        "nama":"Nyan Kitty",
         "species":"Kucing",
         "variety":"Kucing Oren",
-        "age":[3, "Years"],
-        "sex":"Male",
+        "age":"3 Tahun",
+        "sex":"Jantan",
         "avail_adopt": True,
         "notes":"Grasak-grusuk."
     },
     "redpanda1":{
-        "name":"Uratanuki",
+        "nama":"Uratanuki",
         "species":"Red Panda",
         "variety":"Yokai",
-        "age":[300, "Years"],
-        "sex":"Male",
+        "age":"300 Tahun",
+        "sex":"Jantan",
         "avail_adopt": True,
         "notes":"Yang ini ngejar, ya."
     }
 }
 
-adoption_req = {}
+adopsi_req = {}
 
 users = {
     'tiki':{
@@ -38,7 +38,7 @@ users = {
         'dashboard': {
         'nama': 'ho lee shit',
         'email': 'holeeshit@gmail.com',
-        'jumlah diadopsi': 5
+        'jumlah_diadopsi': 5
     }
     },
     'toko':{

@@ -1,14 +1,38 @@
 from tabulate import tabulate
 import os
 import time
-from data import animal_data, users, adoption_req
+from data import animal_data
+import inquirer
 
-ANI_HEADER = ("Animal ID", "Name", "Species", "Available?")
-ANIDETAIL_HEADER = ("Animal ID", "Name", "Species", "Variety", "Age", "Sex", "Available?", "Notes")
-DASHBOARD_HEADER = ("Nama", "Email", "Jumlah diadopsi")
-ADOPTREQ_HEADER = ("ID Hewan", "Pengaju", "Status")
-DATAUSER_HEADER = ("Username", "ID", "Role")
-DETAILUSER_HEADER = ("Username", "Nama", "Email", "Jumlah diadopsi")
+def yesno(flag):
+    return '✅' if flag else '❌'
+
+ANIMAL_BARIS = [
+    ("ID Hewan", lambda key, value: key), #lambda adalah fungsi di dalam data
+    ("Nama", lambda key, value: value['nama']), #tugas lambda key, value di sini adalah
+    ("Spesies", lambda key, value: value['species']), #memecah dictionary menjadi key, value
+    ("Tersedia?", lambda key, value: yesno(value['avail_adopt'])), #lalu mengembalikan apapun setelah ":"
+]
+
+ANIMAL_DETAIL_BARIS = ANIMAL_BARIS[:3] + [
+    ("Variety",     lambda key, value: value['variety']),
+    ("Age",         lambda key, value: f"{value['age'][0]} {value['age'][1]}"),
+    ("Sex",         lambda key, value: value['sex']),
+    ("Available?",  lambda key, value: yesno(value['avail_adopt'])),
+    ("Notes",       lambda key, value: value['notes']),
+]
+
+ADOPT_REQ_BARIS = [
+    ("ID Hewan", lambda key, value: key),
+    ("Pengaju", lambda key, value: value['pengaju']),
+    ("Status", lambda key, value: value['status'])
+]
+
+USER_BARIS = [
+    ("Username",    lambda key, value: key),
+    ("ID",          lambda key, value: value['id']),
+    ("Role",        lambda key, value: value['role']),
+]
 
 def clear_terminal(count=1, msg="Clearing terminal..."):
     if msg != None:
@@ -28,28 +52,37 @@ def input_validation(req_type="str", msg="Input a value.\n> "):
                 return int(value)
             return value
         except ValueError as e:
-            print(e)
+            print(e)  
 
-def show_dashboard(row, header):
-    print(tabulate(row, header, tablefmt="grid"))
+def buat_table(data, baris):
+    judul = [judul for judul, x in baris]
+    kolom = []
+    for key, value in data.items():
+        isi_kolom = []
+        for x, f_lambda in baris:
+            isi_kolom.append(f_lambda(key, value))
+        kolom.append(isi_kolom)
+    return kolom, judul
 
-def show_table(rows, headers, slots=10):
-    print("")
-    if not rows:
-        print("Currently empty!")
+def show_table(data, baris, slots=10, berhalaman=True):
+    kolom, judul = buat_table(data, baris) #tabelnya baru dibuat di dalam fungsi
+    if not kolom:
+        print("Data masih kosong!")
+        return None
+
+    if not berhalaman:
+        print(tabulate(kolom, judul, tablefmt="grid"))
         return
 
-    total_pages = (len(rows) + slots - 1) // slots #hitung pages dg. pembulatan ke atas
+    total_pages = (len(kolom) + slots - 1) // slots #hitung pages dg. pembulatan ke atas
     page_num = 0
-
     while True:
         start = page_num * slots #penomoran item per-halaman
         end = start + slots
-        rows_inPage = rows[start:end]
+        kolom_inPage = kolom[start:end]
 
-        print("")
-        print(f"Page {page_num + 1}/{total_pages}")
-        print(tabulate(rows_inPage, headers, tablefmt="grid"))
+        print(f"\nPage {page_num + 1}/{total_pages}")
+        print(tabulate(kolom_inPage, judul, tablefmt="grid"))
 
         action = input("Type 'n' to next, 'p' previous, or 'c' close.\n> ").strip().lower()
         if action == 'n' and page_num < total_pages - 1:
@@ -61,43 +94,21 @@ def show_table(rows, headers, slots=10):
         else:
             print("Invalid input!")       
 
-def dashboard_row(session):
-    item = users[session]['dashboard']
-    return [
-    [item['nama'], item['email'], item['jumlah_diadopsi']]
+def saring_hewan(kriteria):
+    kriteria = kriteria.lower()
+    filtered_dict = {}
+    isi_kriteria = list(set([animal[kriteria] for animal in animal_data.values()]))
+    pertanyaan = [
+        inquirer.List(
+            name = "filterBy",
+            message = f"Pilih {kriteria} untuk disaring",
+            choices = isi_kriteria
+        )
     ]
+    jawaban = inquirer.prompt(pertanyaan)
+    kriteria_terpilih = jawaban['filterBy'].lower()
 
-def profile(session):
-    show_dashboard(dashboard_row(session), DASHBOARD_HEADER)
-    input("Masukkan apa saja untuk kembali.\n> ")
-    clear_terminal(0, None)
-
-def allAnimal_row(collection=animal_data):
-    return [
-        [key, item['name'], item['species'], ('✅' if item['avail_adopt'] == True else '❌')]
-        for key, item in collection.items()
-    ]
-
-def aniDetail_row(aniID):
-    item = animal_data[aniID]
-    return [
-        [aniID, item['name'], item['species'], item['variety'], f"{item['age'][0]} {item['age'][1]}", item['sex'], ('✅' if item['avail_adopt'] == True else '❌'), item['notes']]
-    ]
-
-def adoptionRequest_row():
-    return [
-        [key, item['requester'], item['status']]
-        for key, item in adoption_req.items()
-    ]
-
-def userdata_row():
-    return [
-        [key, item['id'], item['role']]
-        for key, item in users.items()
-    ]
-
-def detail_user_row(username):
-    item = users[username]
-    return [
-        [username, item['dashboard']['nama'], item['dashboard']['email'], item['dashboard']['jumlah_diadopsi']]
-    ]
+    for aniID, detail in animal_data.items():
+        if kriteria_terpilih in detail[kriteria].lower():
+           filtered_dict[aniID] = detail
+    return filtered_dict

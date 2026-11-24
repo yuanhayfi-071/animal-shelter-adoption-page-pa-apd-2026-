@@ -1,15 +1,17 @@
 from data import users
 import inquirer
+import sys
 from utils import clear_terminal, input_validation
+
 def login_menu():
     while True:
+        clear_terminal()
         print("""
 Selamat datang di animal shelter adoption center!
 1. Sudah punya akun? -> Login
 2. Belum punya akun -> Sign Up
 3. Tutup aplikasi -> Exit
 """)
-
         question = [
             inquirer.List(
                 name= 'pick_regist',
@@ -18,10 +20,12 @@ Selamat datang di animal shelter adoption center!
                 default= 'Login'
             ) 
         ]
-
         answer = inquirer.prompt(question)
+        if not answer:
+            print("Menutup aplikasi...")
+            sys.exit()
         action = answer['pick_regist']
-
+        
         if action == "Login":
             session = login()
             return session
@@ -52,14 +56,13 @@ def sign_up():
         if new_username == "/k":
             clear_terminal(msg= 'Mengembalikan ke halaman regis...')
             return
-        for user in users:
-            if new_username == user:
-                print('Username sudah digunakan!')
-                continue
+        if new_username in users:
+            print('Username sudah digunakan!')
+            continue
         new_password = input('Masukkan password baru.\n> ')
         
         iduser = len(users) + 1
-        users[new_username] = {'id':iduser, 'role':'user', 'password': new_password, 'dashboard':{}}
+        users[new_username] = {'id':iduser, 'role':'user', 'password': new_password}
         print(f"Akun {new_username} berhasil dibuat!")
         clear_terminal(1.5, "Mengembalikan ke halaman login...")
         break
