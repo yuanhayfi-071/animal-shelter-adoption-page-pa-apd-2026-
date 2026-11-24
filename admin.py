@@ -1,14 +1,7 @@
-from utils import show_table, clear_terminal, input_validation, USER_BARIS, ADOPT_REQ_BARIS
+from utils import show_table, clear_terminal, input_validation
+from table_templates import USER_BARIS, ADOPT_REQ_BARIS, JENIS_HEWAN, ANIMAL_HEADER
 from data import users, adopsi_req, animal_data
 import inquirer
-
-JENIS_HEWAN = [
-    "Kucing", "Anjing", "Kelinci", "Hamster", "Marmut",
-    "Burung Beo", "Kenari", "Ikan Koi", "Ikan Cupang", "Kura-kura",
-    "Iguana", "Ular", "Tikus", "Landak Mini", "Sugar Glider",
-]
-
-ANIMAL_HEADER = ["ID", "Nama", "Spesies", "Varietas", "Umur", "Kelamin", "Tersedia", "Catatan"]
 
 def konfirmasi(pesan):
     """Tampilkan konfirmasi Ya/Tidak. Return True jika user memilih Ya."""
@@ -80,15 +73,7 @@ def buat_id_hewan(spesies):
 
 def data_user():
     show_table(users, USER_BARIS, berhalaman=False)
-
-# def detail_user():
-#     show_table()
-#     username = input("input username to see the detail user.\n> ").lower()
-#     if username in users:
-#         show_table(detail_user_row(username), DETAILUSER_HEADER)
-#     else:
-#         print(f'user {username} tidak ditemukan')
-    
+  
 def delete_user():
     if not users:
         print("Belum ada user.")
