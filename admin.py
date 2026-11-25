@@ -1,6 +1,6 @@
 from utils import show_table, clear_terminal, input_validation
-from table_templates import USER_BARIS, ADOPT_REQ_BARIS, JENIS_HEWAN, ANIMAL_HEADER
-from data import users, adopsi_req, animal_data
+from table_templates import USER_BARIS, ADOPT_REQ_BARIS, ANIMAL_HEADER
+from data import users, adopsi_req, animal_data, JENIS_HEWAN
 import inquirer
 
 def konfirmasi(pesan):

@@ -27,10 +27,4 @@ USER_BARIS = [
     ("Role",        lambda key, value: value['role']),
 ]
 
-JENIS_HEWAN = [
-    "Kucing", "Anjing", "Kelinci", "Hamster", "Marmut",
-    "Burung Beo", "Kenari", "Ikan Koi", "Ikan Cupang", "Kura-kura",
-    "Iguana", "Ular", "Tikus", "Landak Mini", "Sugar Glider",
-]
-
 ANIMAL_HEADER = ["ID", "Nama", "Spesies", "Varietas", "Umur", "Kelamin", "Tersedia", "Catatan"]

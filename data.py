@@ -192,6 +192,14 @@ animal_data = {
 
 adopsi_req = {}
 
+JENIS_HEWAN = [
+    "Kucing", "Anjing", "Kelinci", "Hamster", "Marmut",
+    "Burung", "Kenari", "Ikan Koi", "Ikan Cupang", "Kura-kura",
+    "Iguana", "Ular", "Tikus", "Landak Mini", "Sugar Glider",
+    "Chincilla", "Kapibara", "Kodok", "Kura-Kura", "Ikan",
+    "Tupai", "Otter", "Laba-Laba", "Rubah", "Axolotl", "Musang"
+]
+
 users = {
     'tiki':{
         'id': 1, 

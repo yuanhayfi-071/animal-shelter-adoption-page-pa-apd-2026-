@@ -36,7 +36,7 @@ HALAMAN TELUSUR, CARI, SARING
 3. Saring hewan berdasarkan spesies -> /f,
 4. Kembali ke menu -> /r.
 """)
-        action = input(f"\n> ").lower()
+        action = input(f"> ").lower()
         clear_terminal(0, None)
         filtered_list = {}
         if not action:
@@ -58,8 +58,20 @@ HALAMAN TELUSUR, CARI, SARING
         else:
             show_table(filtered_list, ANIMAL_BARIS)
 
-        check_aniDetail(filtered_list)
-        return filtered_list
+        pertanyaan = [
+            inquirer.List(
+                name = 'pilih_aksi',
+                message = 'Cek detail hewan?',
+                choices = ["Cek Detail", "Kembali"]
+            )
+        ]
+        jawaban = inquirer.prompt(pertanyaan)
+        aksi = jawaban['pilih_aksi']
+        if not jawaban or aksi == "Kembali":
+            return
+        else:
+            check_aniDetail(filtered_list)
+            return filtered_list
 
 def check_aniDetail(filtered_list):
     questions = [
@@ -73,7 +85,8 @@ def check_aniDetail(filtered_list):
     aniID = answers['pilih_hewan']
     if not answers or aniID == "Kembali":
         return
-    show_table(aniID, ANIMAL_DETAIL_BARIS)
+    detail_dict = {aniID: animal_data[aniID]}
+    show_table(detail_dict, ANIMAL_DETAIL_BARIS)
 
 def ajukan_adopsi(filtered_list, session):
     pertanyaan = [

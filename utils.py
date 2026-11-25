@@ -57,15 +57,23 @@ def show_table(data, baris, slots=10, berhalaman=True):
         print(f"\nPage {page_num + 1}/{total_pages}")
         print(tabulate(kolom_inPage, judul, tablefmt="grid"))
 
-        action = input("Type 'n' to next, 'p' previous, or 'c' close.\n> ").strip().lower()
-        if action == 'n' and page_num < total_pages - 1:
-            page_num += 1
-        elif action == 'p' and page_num > 0:
-            page_num -= 1
-        elif action == 'c':
+        aksi = ["Sebelumnya", "Lanjut", "Tutup"]
+        pertanyaan = [
+            inquirer.List(
+                name = 'pilih_aksi',
+                message = 'Pilih aksi untuk melanjutkan.',
+                choices = aksi
+            )
+        ]
+        jawaban = inquirer.prompt(pertanyaan)
+        aksi = jawaban['pilih_aksi']
+
+        if not jawaban or aksi == "Tutup":
             return
-        else:
-            print("Invalid input!")       
+        elif aksi == "Sebelumnya" and page_num > 0:
+            page_num -= 1
+        elif aksi == "Lanjut" and page_num < total_pages - 1:
+            page_num += 1
 
 def saring_hewan(kriteria):
     kriteria = kriteria.lower()
