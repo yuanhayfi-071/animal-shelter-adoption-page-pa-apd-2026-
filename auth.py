@@ -5,7 +5,7 @@ from utils import clear_terminal, input_validation
 
 def login_menu():
     while True:
-        clear_terminal()
+        clear_terminal(0, None)
         print("""
 Selamat datang di animal shelter adoption center!
 1. Sudah punya akun? -> Login
@@ -46,7 +46,7 @@ def login():
             
         password = input('\nMasukkan password> ')
         if password == users[username]['password']:
-            print(f'Berhasil login!\nSelamat datang, {username}!')
+            print(f'\nBerhasil login!\nSelamat datang, {username}!')
             return username
         print('Password salah!')
         

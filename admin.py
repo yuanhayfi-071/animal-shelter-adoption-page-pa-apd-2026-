@@ -19,7 +19,7 @@ def format_umur(umur):
 def parse_umur(teks):
     """Ubah '3 tahun' menjadi [3, 'tahun']. Return None jika format salah."""
     bagian = teks.split()
-    if len(bagian) < 2 or not bagian[0].isdigit():
+    if len(bagian) != 2 or not bagian[0].isdigit() or (bagian[1] not in ["tahun", "bulan", "minggu"]):
         return None
     bagian[0] = int(bagian[0])
     return bagian
@@ -201,7 +201,7 @@ def hapus_hewan():
     id_hewan = pilih_hewan("Pilih hewan yang ingin dihapus")
     if id_hewan is None:
         return
-    nama = animal_data[id_hewan]["name"]
+    nama = animal_data[id_hewan]["nama"]
     if not konfirmasi(f"Yakin ingin menghapus {nama} ({id_hewan})?"):
         print("Penghapusan hewan dibatalkan.")
         return
@@ -214,7 +214,7 @@ def edit_hewan():
     if id_hewan is None:
         return
 
-    atribut_list = ["name", "species", "variety", "age", "sex", "avail_adopt", "notes"]
+    atribut_list = ["nama", "species", "variety", "age", "sex", "avail_adopt", "notes"]
     jawaban = inquirer.prompt([
         inquirer.List("atribut", message="Pilih atribut yang ingin diedit", choices=atribut_list)
     ])
@@ -239,10 +239,10 @@ def edit_hewan():
     elif atribut == "age":
         while True:
             teks = input_validation(req_type="str", msg="Masukkan umur baru (contoh: 3 tahun). \n> ")
-            nilai_baru = parse_umur(teks)
+            nilai_baru = parse_umur(teks.lower())
             if nilai_baru:
                 break
-            print("Format salah! Kata pertama harus berupa angka.")
+            print("Format salah!")
     else:
         nilai_baru = input_validation(req_type="str", msg="Masukkan nilai atribut baru. \n> ")
 
