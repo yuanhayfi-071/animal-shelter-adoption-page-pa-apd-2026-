@@ -46,7 +46,7 @@ def pilih_hewan(pesan):
         print("Belum ada data hewan.")
         return None
     pilihan = [
-        (f"{id_hewan} - {h['name']} ({h['species']})", id_hewan)
+        (f"{id_hewan} - {h['nama']} ({h['species']})", id_hewan)
         for id_hewan, h in animal_data.items()
     ]
     pilihan.append(("Kembali", None))
