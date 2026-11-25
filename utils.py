@@ -75,6 +75,29 @@ def show_table(data, baris, slots=10, berhalaman=True):
         elif aksi == "Lanjut" and page_num < total_pages - 1:
             page_num += 1
 
+def tampilkan_detail_hewan(data, baris, slots=10, berhalaman=True):
+    kolom, judul = buat_table(data, baris) 
+    if not kolom:
+        print("Data masih kosong!")
+        return None
+
+    if not berhalaman:
+        print(tabulate(kolom, judul, tablefmt="grid"))
+        return
+    
+    total_pages = (len(kolom) + slots - 1) // slots 
+    page_num = 0
+    while True:
+        start = page_num * slots 
+        end = start + slots
+        kolom_inPage = kolom[start:end]
+
+        print(f"\nPage {page_num + 1}/{total_pages}")
+        print(tabulate(kolom_inPage, judul, tablefmt="grid"))
+        input("Masukkan apa saja untuk kembali.\n> ")
+        clear_terminal(0, None)
+        return
+        
 def saring_hewan(kriteria):
     kriteria = kriteria.lower()
     filtered_dict = {}

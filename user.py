@@ -1,5 +1,5 @@
 from data import animal_data, adopsi_req
-from utils import saring_hewan, clear_terminal, show_table 
+from utils import saring_hewan, clear_terminal, show_table, tampilkan_detail_hewan
 from table_templates import ANIMAL_BARIS, ANIMAL_DETAIL_BARIS
 import inquirer
 
@@ -86,7 +86,7 @@ def check_aniDetail(filtered_list):
     if not answers or aniID == "Kembali":
         return
     detail_dict = {aniID: animal_data[aniID]}
-    show_table(detail_dict, ANIMAL_DETAIL_BARIS)
+    tampilkan_detail_hewan(detail_dict, ANIMAL_DETAIL_BARIS)
 
 def ajukan_adopsi(filtered_list, session):
     pertanyaan = [
