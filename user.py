@@ -1,7 +1,7 @@
 from data import animal_data, adopsi_req
-from utils import saring_hewan, clear_terminal, show_table, ANIMAL_BARIS, ANIMAL_DETAIL_BARIS
+from utils import saring_hewan, clear_terminal, show_table 
+from table_templates import ANIMAL_BARIS, ANIMAL_DETAIL_BARIS
 import inquirer
-import sys
 
 def navigasi_user(session):
     while True:
