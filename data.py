@@ -25,6 +25,168 @@ animal_data = {
         "sex":"Jantan",
         "avail_adopt": True,
         "notes":"Yang ini ngejar, ya."
+    },
+    "kapibara1":{
+        "nama":"Mas Bro",
+        "species":"Kapibara",
+        "variety":"Kecil",
+        "age":"1 Minggu",
+        "sex":"Jantan",
+        "avail_adopt": True,
+        "notes":"Pemalas dia."
+    },
+    "kelinci1":{
+        "nama":"Abraham",
+        "species":"Kelinci",
+        "variety":"Jawa",
+        "age":"1 Bulan",
+        "sex":"Betina",
+        "avail_adopt": True,
+        "notes":"Kalau lari suka kesandung."
+    },
+    "anjing1":{
+        "nama":"Reza Arab",
+        "species":"Anjing",
+        "variety":"Chihuahua",
+        "age":"1 tahun",
+        "sex":"Jantan",
+        "avail_adopt": True,
+        "notes":"Sedang depresi."
+    },
+    "hamster1":{
+        "nama":"Hacimi",
+        "species":"Hamster",
+        "variety":"Chinese",
+        "age":"1 Bulan",
+        "sex":"Betina",
+        "avail_adopt": True,
+        "notes":"Gampang mati."
+    },
+    "burung1":{
+            "nama":"Bento",
+            "species":"Burung",
+            "variety":"Kenari",
+            "age":"7 Bulan",
+            "sex":"Jantan",
+            "avail_adopt": True,
+            "notes":"Tiap pagi selalu berisik."
+    },
+    "ular1":{
+            "nama":"Wakwaw",
+            "species":"Ular",
+            "variety":"Piton",
+            "age":"90 Tahun",
+            "sex":"Jantan",
+            "avail_adopt": True,
+            "notes":"Pendekar."
+    },
+    "kodok1":{
+            "nama":"Zuma",
+            "species":"Kodok",
+            "variety":"Pacman",
+            "age":"100 Tahun",
+            "sex":"Betina",
+            "avail_adopt": True,
+            "notes":"Berputar-putar."
+    },
+    "kura-kura1":{
+            "nama":"Sensei",
+            "species":"Kura-Kura",
+            "variety":"Brazil",
+            "age":"10 Tahun",
+            "sex":"Jantan",
+            "avail_adopt": True,
+            "notes":"Sesepuh."
+    },
+    "ikan1":{
+            "nama":"Iwak Tempe",
+            "species":"Ikan",
+            "variety":"Cupang",
+            "age":"2 Bulan",
+            "sex":"Betina",
+            "avail_adopt": True,
+            "notes":"Bisa bernafas."
+    },
+    "marmut1":{
+            "nama":"Hamut",
+            "species":"Marmut",
+            "variety":"American",
+            "age":"3 Bulan",
+            "sex":"Jantan",
+            "avail_adopt": True,
+            "notes":"Gakbisa anteng."
+    },
+    "tupai1":{
+            "nama":"Hacimi",
+            "species":"Tupai",
+            "variety":"Bajing",
+            "age":"8 Bulan",
+            "sex":"Betina",
+            "avail_adopt": True,
+            "notes":"Terjun bebas."
+    },
+    "otter1":{
+            "nama":"Totok",
+            "species":"Otter",
+            "variety":"Danau Toba",
+            "age":"1 Bulan",
+            "sex":"Jantan",
+            "avail_adopt": True,
+            "notes":"Suka keluyuran."
+    },
+    "iguana1":{
+            "nama":"Asep",
+            "species":"Iguana",
+            "variety":"Badak",
+            "age":"2 Tahun",
+            "sex":"Jantan",
+            "avail_adopt": True,
+            "notes":"Sangar."
+    },
+    "laba-laba1":{
+            "nama":"Mang Alek",
+            "species":"Laba-Laba",
+            "variety":"Sunda",
+            "age":"1 Tahun",
+            "sex":"Jantan",
+            "avail_adopt": True,
+            "notes":"Pemalas."
+    },
+    "rubah1":{
+            "nama":"Ruben Onsu",
+            "species":"Rubah",
+            "variety":"Red Fox",
+            "age":"4 Bulan",
+            "sex":"Jantan",
+            "avail_adopt": True,
+            "notes":"Moodnya beRUBAH-ubah."
+    },
+    "axolotl1":{
+            "nama":"Unyu",
+            "species":"Axolotl",
+            "variety":"Goa",
+            "age":"3 Bulan",
+            "sex":"Betina",
+            "avail_adopt": True,
+            "notes":"Merenung."
+    },
+    "chincilla1":{
+            "nama":"Cikuro",
+            "species":"Chincilla",
+            "variety":"Blasteran",
+            "age":"5 Bulan",
+            "sex":"Betina",
+            "avail_adopt": True,
+            "notes":"Bulunya halus."
+    },
+    "musang1":{
+            "nama":"Masokis",
+            "species":"Musang",
+            "variety":"Pinggir Hutan",
+            "age":"4 Tahun",
+            "sex":"Jantan",
+            "avail_adopt": True,
+            "notes":"Dalam masa pemulihan."
     }
 }
 
