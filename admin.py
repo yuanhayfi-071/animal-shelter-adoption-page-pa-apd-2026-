@@ -88,6 +88,8 @@ def delete_user():
     ]
     answer = inquirer.prompt(question)
     choosen_user = answer['choosen user'].lower()
+    if not answer or choosen_user == 'kembali':
+        return
     if choosen_user in users:
         if not konfirmasi(f"Yakin ingin menghapus user '{choosen_user}'?"):
             print("Penghapusan user dibatalkan.")
@@ -271,7 +273,7 @@ def kelola_user():
         ]
         jawaban = inquirer.prompt(pertanyaan)
         user_terpilih = jawaban["pilihan"]
-        if jawaban is None or jawaban["pilihan"] == "Kembali":
+        if not jawaban or jawaban["pilihan"] == "Kembali":
             return
         
         pertanyaan = [
@@ -304,7 +306,7 @@ def kelola_hewan():
             )
         ]
         jawaban = inquirer.prompt(pertanyaan)
-        if jawaban is None or jawaban["pilihan"] == "Kembali":
+        if not jawaban or jawaban["pilihan"] == "Kembali":
             return
 
         submenu[jawaban["pilihan"]]() #panggil submenu yg dipilih

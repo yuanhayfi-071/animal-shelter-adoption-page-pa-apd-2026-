@@ -111,6 +111,8 @@ def saring_hewan(kriteria):
     ]
     jawaban = inquirer.prompt(pertanyaan)
     kriteria_terpilih = jawaban['filterBy'].lower()
+    if not jawaban:
+        return
 
     for aniID, detail in animal_data.items():
         if kriteria_terpilih in detail[kriteria].lower():
